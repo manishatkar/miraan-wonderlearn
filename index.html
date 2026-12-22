@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miraan's WonderLearn – KS1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #F4F7F6;
+            color: #2D3748;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.08);
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.12) rotate(6deg); }
+        }
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) skewX(0deg); }
+            50% { transform: scaleY(1.08) skewX(-3deg); }
+        }
+        @keyframes coinFlip {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        .animate-pop { animation: pop 0.3s ease; }
+        .anim-float { animation: float 3s ease-in-out infinite; }
+        .anim-twinkle { animation: twinkle 2.4s ease-in-out infinite; transform-origin: center; }
+        .anim-flicker { animation: flicker 1.6s ease-in-out infinite; transform-origin: bottom center; }
+        .anim-coin { animation: coinFlip 4s linear infinite; display: inline-flex; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white shadow-sm sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2.5 cursor-pointer" onclick="showView('home')">
+                <div class="anim-twinkle w-10 h-10 flex items-center justify-center">
+                    <svg viewBox="0 0 64 64" class="w-10 h-10">
+                        <defs>
+                            <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FDE047"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#starGrad)" stroke="#D97706" stroke-width="2" stroke-linejoin="round"
+                              d="M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8 16.8 52.8l2.9-16.9-12.3-12 17-2.5z"/>
+                        <circle cx="26" cy="30" r="2.2" fill="#78350F"/>
+                        <circle cx="38" cy="30" r="2.2" fill="#78350F"/>
+                        <path d="M27 36c2.5 2.5 7.5 2.5 10 0" fill="none" stroke="#78350F" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-teal-700 leading-tight">Miraan's WonderLearn</h1>
+                    <p class="text-xs text-slate-500">UK National Curriculum • Year 1 & 2</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <div class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full font-semibold flex items-center space-x-1.5 text-sm" title="Daily Streak">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 anim-flicker">
+                        <path fill="#F97316" d="M12 2c.5 3.5-2 5.5-2 8.5 0 1.4.8 2.5 2 2.5s2-1.1 2-2.5c0-.8-.3-1.5-.7-2.1 2.2 1.2 3.7 3.6 3.7 6.3 0 3.6-2.9 6.3-6.5 6.3S4 18.3 4 14.7C4 9.5 8.5 6.5 12 2z"/>
+                        <path fill="#FDE047" d="M12 11c-1.5 1.5-2.2 2.8-2.2 4.2 0 1.5 1 2.8 2.2 2.8s2.2-1.3 2.2-2.8c0-1.4-.7-2.7-2.2-4.2z"/>
+                    </svg>
+                    <span id="header-streak">0</span>
+                </div>
+                <div class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-semibold flex items-center space-x-1.5 text-sm" title="Total Stars">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 anim-twinkle">
+                        <path fill="#FBBF24" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8-5.1-4.7 6.9-.8z"/>
+                    </svg>
+                    <span id="total-stars">0</span>
+                </div>
+                <button onclick="openParentModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-sm font-medium transition">
+                    🔒 Parent
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="space-y-6">
+            <!-- Welcome & Year Toggle -->
+            <div class="bg-gradient-to-r from-teal-50 to-sky-50 border border-teal-100 rounded-3xl p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-teal-800">Hi Miraan! Ready for today's adventure?</h2>
+                    <p class="text-slate-600 mt-1">Fresh daily learning and quizzes are ready. Pick your school year below.</p>
+                </div>
+                <div class="flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100">
+                    <button id="btn-y1" onclick="setYear(1)" class="px-4 py-2 rounded-xl font-semibold text-sm transition bg-teal-600 text-white">Year 1</button>
+                    <button id="btn-y2" onclick="setYear(2)" class="px-4 py-2 rounded-xl font-semibold text-sm transition text-slate-600 hover:bg-slate-50">Year 2</button>
+                </div>
+            </div>
+
+            <!-- Today's Goal & Daily Sticker -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="w-full sm:w-2/3">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-sm font-bold text-slate-700">Today's Mission</span>
+                        <span id="daily-goal-text" class="text-xs font-bold text-teal-700">0 / 8 modules done</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden">
+                        <div id="daily-goal-bar" class="bg-teal-500 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div id="daily-sticker-box" class="flex items-center space-x-2 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-100 min-w-[175px] justify-center">
+                    <span id="daily-sticker-icon" class="text-2xl opacity-40">🏅</span>
+                    <div class="text-left">
+                        <p class="text-[11px] uppercase font-bold text-slate-400">Daily Sticker</p>
+                        <p id="daily-sticker-label" class="text-xs font-bold text-slate-600">Finish all 8!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Joke of the Day -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start space-x-4">
+                <span class="text-3xl anim-float">😄</span>
+                <div class="flex-grow">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Joke of the Day</span>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="speakCurrentJoke()" class="text-xs bg-white/80 hover:bg-white text-amber-800 px-2.5 py-1 rounded-lg font-medium border border-amber-200">
+                                🔊 Read
+                            </button>
+                            <button onclick="nextJoke()" class="text-xs text-amber-700 underline hover:text-amber-900">Next</button>
+                        </div>
+                    </div>
+                    <p id="joke-q" class="font-semibold text-slate-800 mt-1 text-lg"></p>
+                    <p id="joke-a" class="text-teal-700 font-medium mt-1 hidden"></p>
+                    <button id="btn-reveal-joke" onclick="revealJoke()" class="mt-2 text-sm bg-amber-200 hover:bg-amber-300 text-amber-900 px-3 py-1 rounded-lg font-medium transition">
+                        Show Answer
+                    </button>
+                </div>
+            </div>
+
+            <!-- TODAY'S QUICK LEARNING (Before Quizzes) -->
+            <div class="space-y-2.5">
+                <div class="flex items-center space-x-2 px-1">
+                    <span class="text-lg">💡</span>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Learn First, Then Play!</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Word of the Day -->
+                    <div class="bg-white border border-teal-100 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 px-2.5 py-1 rounded-full">Word of the Day</span>
+                                <button onclick="speakWordOfDay()" class="text-xs bg-slate-50 hover:bg-teal-50 text-teal-700 border border-slate-200 px-2.5 py-1 rounded-lg font-medium transition">
+                                    🔊 Read
+                                </button>
+                            </div>
+                            <h4 id="wotd-word" class="text-2xl font-bold text-slate-800 mt-1">Curious</h4>
+                            <p id="wotd-meaning" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+                            <p id="wotd-example" class="text-sm text-teal-700 italic mt-2 bg-teal-50/60 px-3 py-2 rounded-xl"></p>
+                        </div>
+                    </div>
+
+                    <!-- Flag & Capital of the Day -->
+                    <div class="bg-white border border-indigo-100 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">Flag & Capital of the Day</span>
+                                <button onclick="speakFlagOfDay()" class="text-xs bg-slate-50 hover:bg-indigo-50 text-indigo-700 border border-slate-200 px-2.5 py-1 rounded-lg font-medium transition">
+                                    🔊 Read
+                                </button>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <img id="fotd-img" src="https://flagcdn.com/w160/gb.png" alt="Flag of the day" class="h-16 sm:h-20 rounded-xl shadow border border-slate-200 flex-shrink-0">
+                                <div>
+                                    <h4 id="fotd-country" class="text-xl font-bold text-slate-800 leading-tight">United Kingdom</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Capital: <span id="fotd-capital" class="font-bold text-indigo-700">London</span></p>
+                                    <p id="fotd-fact" class="text-xs text-slate-500 mt-1.5"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 Learning Modules Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div onclick="startQuiz('maths')" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-sky-400 shadow-sm relative">
+                    <span id="badge-maths" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-4 transition-transform group-hover:scale-110">
+                        <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="2" width="16" height="20" rx="3" fill="#E0F2FE"/>
+                            <line x1="8" y1="6" x2="16" y2="6"/>
+                            <circle cx="8" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="16" cy="11" r="1" fill="currentColor"/>
+                            <circle cx="8" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="15" r="1" fill="currentColor"/><circle cx="16" cy="15" r="1" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800">Maths Adventure</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fresh daily sums, bonds & times tables.</p>
+                </div>
+
+                <div onclick="startQuiz('english')" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-rose-400 shadow-sm relative">
+                    <span id="badge-english" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110">📚</div>
+                    <h3 class="text-lg font-bold text-slate-800">English & Phonics</h3>
+                    <p class="text-sm text-slate-500 mt-1">UK spellings, rhyming & grammar.</p>
+                </div>
+
+                <div onclick="startQuiz('science')" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-emerald-400 shadow-sm relative">
+                    <span id="badge-science" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110">🌱</div>
+                    <h3 class="text-lg font-bold text-slate-800">Science Discovery</h3>
+                    <p class="text-sm text-slate-500 mt-1">Animals, plants, materials & seasons.</p>
+                </div>
+
+                <div onclick="startQuiz('currency')" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-amber-400 shadow-sm relative">
+                    <span id="badge-currency" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110">💷</div>
+                    <h3 class="text-lg font-bold text-slate-800">Currency & Coins</h3>
+                    <p class="text-sm text-slate-500 mt-1">Daily practice with UK Pence & Pounds.</p>
+                </div>
+
+                <div onclick="startQuiz('geography')" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-indigo-400 shadow-sm relative">
+                    <span id="badge-geography" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110">🌍</div>
+                    <h3 class="text-lg font-bold text-slate-800">Flags & Capitals</h3>
+                    <p class="text-sm text-slate-500 mt-1">Spot real world flags & learn capital cities.</p>
+                </div>
+
+                <div onclick="startQuiz('art')" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-pink-400 shadow-sm relative">
+                    <span id="badge-art" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110">🎨</div>
+                    <h3 class="text-lg font-bold text-slate-800">Art & Colour Magic</h3>
+                    <p class="text-sm text-slate-500 mt-1">Mix primary colours, spot patterns & match shapes.</p>
+                </div>
+
+                <div onclick="startQuiz('history')" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-amber-500 shadow-sm relative">
+                    <span id="badge-history" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110">🕰️</div>
+                    <h3 class="text-lg font-bold text-slate-800">History Detectives</h3>
+                    <p class="text-sm text-slate-500 mt-1">Mini timelines, castles, toys & UK history clues.</p>
+                </div>
+
+                <div onclick="startCoders()" class="group card-hover cursor-pointer bg-white rounded-3xl p-6 border-b-4 border-violet-400 shadow-sm relative">
+                    <span id="badge-coders" class="hidden absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Done</span>
+                    <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110">🤖</div>
+                    <h3 class="text-lg font-bold text-slate-800">Little Coders</h3>
+                    <p class="text-sm text-slate-500 mt-1">Guide the robot to the star using arrow codes.</p>
+                </div>
+            </div>
+
+            <!-- Miraan's Daily Story with a Moral -->
+            <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border border-indigo-100 rounded-3xl p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="anim-float">
+                            <svg viewBox="0 0 64 64" class="w-11 h-11">
+                                <path d="M8 16c10-2 18 0 24 6v30c-6-6-14-8-24-6V16z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M56 16c-10-2-18 0-24 6v30c6-6 14-8 24-6V16z" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M15 24c4-.5 8 .5 11 2.5M15 31c4-.5 8 .5 11 2.5M49 24c-4-.5-8 .5-11 2.5M49 31c-4-.5-8 .5-11 2.5" stroke="#818CF8" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Miraan's Daily Story</span>
+                            <h3 id="story-title" class="text-xl font-bold text-slate-800">Loading story...</h3>
+                        </div>
+                    </div>
+                    <button onclick="speakDailyStory()" class="self-start sm:self-auto bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-4 py-1.5 rounded-full text-sm font-semibold transition">
+                        🔊 Read Story
+                    </button>
+                </div>
+
+                <div id="story-visual" class="text-3xl tracking-widest bg-white/70 rounded-2xl py-2.5 px-4 text-center mb-3 border border-indigo-100"></div>
+                <p id="story-text" class="text-slate-700 leading-relaxed text-base sm:text-lg"></p>
+
+                <div class="mt-4 bg-white/90 border-l-4 border-indigo-500 rounded-xl p-3.5">
+                    <p class="text-xs font-bold uppercase text-indigo-600">Moral of the Story</p>
+                    <p id="story-moral" class="text-slate-800 font-semibold mt-0.5"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="view-quiz" class="hidden max-w-2xl mx-auto">
+            <button onclick="showView('home')" class="mb-4 text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1">
+                <span>← Back to Home</span>
+            </button>
+
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100">
+                <div class="flex justify-between items-center mb-4">
+                    <span id="quiz-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-teal-100 text-teal-700"></span>
+                    <span id="quiz-progress" class="text-sm text-slate-400 font-medium">Question 1</span>
+                </div>
+
+                <div id="quiz-visual" class="my-4 flex justify-center items-center min-h-[96px] hidden"></div>
+
+                <div class="flex flex-col items-center mb-6">
+                    <h2 id="quiz-question" class="text-xl md:text-2xl font-bold text-slate-800 text-center"></h2>
+                    <button onclick="speakCurrentQuestion()" class="mt-3 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-4 py-1.5 rounded-full text-sm font-semibold flex items-center space-x-1.5 transition">
+                        <span>🔊</span>
+                        <span>Listen (UK Voice)</span>
+                    </button>
+                </div>
+
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="quiz-feedback" class="mt-6 p-4 rounded-2xl text-center font-semibold hidden"></div>
+
+                <div class="mt-6 flex justify-center">
+                    <button id="btn-next-q" onclick="nextQuestion()" class="hidden bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-2xl font-bold shadow-sm transition">
+                        Next Question →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- LITTLE CODERS VIEW -->
+        <section id="view-coders" class="hidden max-w-xl mx-auto">
+            <button onclick="showView('home')" class="mb-4 text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1">
+                <span>← Back to Home</span>
+            </button>
+
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-violet-100 text-violet-700">KS1 Computing • Algorithms</span>
+                    <span id="coders-level" class="text-sm text-slate-400 font-medium">Puzzle 1</span>
+                </div>
+
+                <h2 class="text-xl font-bold text-slate-800">Help the robot reach the ⭐</h2>
+                <p class="text-sm text-slate-500 mt-1">Tap the arrows to plan the path, then press <b>Run Code</b>!</p>
+
+                <div id="coders-grid" class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto my-5"></div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 min-h-[52px] flex flex-wrap items-center justify-center gap-1.5 mb-4" id="coders-queue">
+                    <span class="text-xs text-slate-400">Your arrows will appear here...</span>
+                </div>
+
+                <div class="flex justify-center gap-2 mb-4">
+                    <button onclick="addMove('up')" class="bg-violet-50 hover:bg-violet-100 border border-violet-200 text-2xl w-12 h-12 rounded-xl transition">⬆️</button>
+                    <button onclick="addMove('down')" class="bg-violet-50 hover:bg-violet-100 border border-violet-200 text-2xl w-12 h-12 rounded-xl transition">⬇️</button>
+                    <button onclick="addMove('left')" class="bg-violet-50 hover:bg-violet-100 border border-violet-200 text-2xl w-12 h-12 rounded-xl transition">⬅️</button>
+                    <button onclick="addMove('right')" class="bg-violet-50 hover:bg-violet-100 border border-violet-200 text-2xl w-12 h-12 rounded-xl transition">➡️</button>
+                </div>
+
+                <div class="flex justify-center gap-3">
+                    <button onclick="clearMoves()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">Clear</button>
+                    <button id="btn-run-code" onclick="runCoders()" class="px-6 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm shadow-sm transition">▶ Run Code</button>
+                </div>
+
+                <div id="coders-feedback" class="mt-4 p-3 rounded-2xl text-sm font-semibold hidden"></div>
+                <button id="btn-next-puzzle" onclick="nextCoderPuzzle()" class="hidden mt-4 bg-teal-600 hover:bg-teal-700 text-white px-6 py-2.5 rounded-2xl font-bold text-sm transition">Next Puzzle →</button>
+            </div>
+        </section>
+
+        <!-- PARENT DASHBOARD VIEW -->
+        <section id="view-parent" class="hidden space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Parent Progress Dashboard</h2>
+                    <p class="text-sm text-slate-500">Tracking Miraan's KS1 (Year 1 & Year 2) progress & daily streak</p>
+                </div>
+                <button onclick="showView('home')" class="bg-teal-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-teal-700">
+                    Exit Parent Mode
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs text-slate-500 uppercase font-bold">Daily Streak</p>
+                    <p id="p-streak" class="text-3xl font-bold text-orange-500 mt-1">0 days</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs text-slate-500 uppercase font-bold">Total Stars</p>
+                    <p id="p-stars" class="text-3xl font-bold text-amber-500 mt-1">0</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs text-slate-500 uppercase font-bold">Answered</p>
+                    <p id="p-answered" class="text-3xl font-bold text-teal-600 mt-1">0</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs text-slate-500 uppercase font-bold">Accuracy</p>
+                    <p id="p-accuracy" class="text-3xl font-bold text-sky-600 mt-1">0%</p>
+                </div>
+            </div>
+
+            <!-- Weekly AI Focus Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="font-bold text-slate-800">Weekly AI Focus</h3>
+                        <p class="text-xs text-slate-500">Topics the AI prioritises when generating daily questions</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                    <div class="bg-teal-50 border border-teal-100 rounded-xl p-3">
+                        <p class="text-[11px] uppercase font-bold text-teal-700">Year 1 Focus</p>
+                        <p id="pf-y1" class="text-slate-700 mt-1">Default UK Year 1</p>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-100 rounded-xl p-3">
+                        <p class="text-[11px] uppercase font-bold text-sky-700">Year 2 Focus</p>
+                        <p id="pf-y2" class="text-slate-700 mt-1">Default UK Year 2</p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3">
+                        <p class="text-[11px] uppercase font-bold text-indigo-700">Geography Focus</p>
+                        <p id="pf-geo" class="text-slate-700 mt-1">World Flags & Capitals</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <h3 class="font-bold text-slate-800 mb-4">UK Curriculum & Topic Breakdown</h3>
+                <div id="parent-breakdown" class="space-y-4"></div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-bold text-slate-800">Recent Activity</h3>
+                    <button onclick="resetProgress()" class="text-xs text-rose-600 hover:underline">Reset All Data</button>
+                </div>
+                <ul id="parent-log" class="text-sm text-slate-600 space-y-2 max-h-48 overflow-y-auto"></ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Parent PIN Modal -->
+    <div id="parent-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full mx-4 shadow-xl text-center">
+            <h3 class="text-lg font-bold text-slate-800">Parent Access</h3>
+            <p class="text-sm text-slate-500 mt-1">Enter PIN to view progress (Default: <b>1234</b>)</p>
+            <input id="pin-input" type="password" maxlength="4" placeholder="••••" class="mt-4 w-32 text-center text-2xl tracking-widest border-2 border-slate-200 rounded-xl py-2 focus:border-teal-500 outline-none">
+            <p id="pin-error" class="text-xs text-rose-500 mt-2 hidden">Incorrect PIN. Try 1234.</p>
+            <div class="mt-5 flex justify-center space-x-3">
+                <button onclick="closeParentModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-medium text-sm">Cancel</button>
+                <button onclick="verifyPin()" class="px-4 py-2 rounded-xl bg-teal-600 text-white font-medium text-sm">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. DAILY SEED & DATE HELPERS ---
+        function getTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function getYesterdayStr() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function getDailySeed() {
+            const d = new Date();
+            return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+        }
+        function createSeededRandom(seed) {
+            let s = seed;
+            return function() { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+        }
+        function shuffleWithSeed(arr, rand) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(rand() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function convertFlagEmojisToImages(html) {
+            return html.replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, (flag) => {
+                const code = [...flag].map(c => String.fromCharCode(c.codePointAt(0) - 127397)).join('').toLowerCase();
+                return `<img src="https://flagcdn.com/w160/${code}.png" alt="${code.toUpperCase()} flag" class="h-24 rounded-xl shadow border border-slate-200 inline-block">`;
+            });
+        }
+
+        // --- 2. BRITISH READ-ALOUD VOICE ---
+        function speak(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'en-GB';
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+        }
+        function speakCurrentQuestion() { speak(document.getElementById('quiz-question').innerText); }
+        function speakCurrentJoke() {
+            const q = document.getElementById('joke-q').innerText;
+            const aEl = document.getElementById('joke-a');
+            speak(aEl.classList.contains('hidden') ? q : `${q} ... ${aEl.innerText}`);
+        }
+        function speakWordOfDay() {
+            speak(`Word of the day: ${activeWord.word}. ${activeWord.meaning} Example: ${activeWord.example}`);
+        }
+        function speakFlagOfDay() {
+            speak(`Flag of the day: ${activeFlag.country}. The capital city is ${activeFlag.capital}. ${activeFlag.fact}`);
+        }
+        function speakDailyStory() {
+            speak(`${activeStory.title}. ${activeStory.text} The moral of the story is: ${activeStory.moral}`);
+        }
+
+        // --- 3. DEFAULT OFFLINE DATA ---
+        const DAILY_STICKERS = ["🚀", "🦖", "🦄", "🦁", "🏆", "🌈", "⚽"];
+        const JOKES = [
+            { q: "Why did the teddy bear say no to dessert?", a: "Because she was already stuffed!" },
+            { q: "What do you call a sleeping dinosaur?", a: "A dino-snore!" },
+            { q: "Why do bees have sticky hair?", a: "Because they use honeycombs!" },
+            { q: "What kind of tree fits in your hand?", a: "A palm tree!" },
+            { q: "What do you call a bear with no teeth?", a: "A gummy bear!" }
+        ];
+        const DAILY_WORDS = [
+            { word: "Curious", meaning: "Wanting to know more or learn about something new.", example: "Miraan was curious about how bees make honey." },
+            { word: "Brave", meaning: "Being ready to face something scary or hard.", example: "It was brave to try reading the tricky word out loud." },
+            { word: "Explore", meaning: "To look around a new place to discover things.", example: "We love to explore the park on sunny weekends." },
+            { word: "Kind", meaning: "Being friendly, helpful, and caring to others.", example: "Sharing your crayons is a very kind thing to do." },
+            { word: "Imagine", meaning: "To make a fun picture or story inside your mind.", example: "Close your eyes and imagine flying on a friendly dragon." }
+        ];
+        const DAILY_FLAGS = [
+            { country: "United Kingdom", code: "gb", capital: "London", fact: "Home to Big Ben and red double-decker buses!" },
+            { country: "India", code: "in", capital: "New Delhi", fact: "The national animal of India is the Bengal tiger." },
+            { country: "France", code: "fr", capital: "Paris", fact: "Paris is famous for the tall Eiffel Tower." },
+            { country: "Japan", code: "jp", capital: "Tokyo", fact: "Japan is known as the Land of the Rising Sun." },
+            { country: "Australia", code: "au", capital: "Canberra", fact: "Kangaroos and koalas live in the wild here!" },
+            { country: "Spain", code: "es", capital: "Madrid", fact: "Spain is sunny and famous for its lively music." }
+        ];
+        const DAILY_STORIES = [
+            {
+                title: "Miraan and the Tiny Seed",
+                visual: "🌱 ➡️ 🌧️ ➡️ ☀️ ➡️ 🌻",
+                text: "One sunny morning, Miraan planted a tiny seed in a pot. On day two, nothing happened. On day three, he almost gave up—until his mum reminded him that big things grow slowly. Miraan kept watering it every morning, and by the next week a bright green sprout popped up to say hello!",
+                moral: "Patience and small daily efforts help big things grow."
+            },
+            {
+                title: "Miraan and the Lost Crayon",
+                visual: "🖍️ ➡️ 🤔 ➡️ 🤝 ➡️ 🌈",
+                text: "At school, Miraan's friend couldn't find her blue crayon to finish a sky drawing. Miraan had two blue crayons in his box, so he smiled and handed her one. Together, they drew the biggest, brightest rainbow the whole class had ever seen.",
+                moral: "Sharing what you have makes everyone's day brighter."
+            }
+        ];
+
+        const POOLS = {
+            english: {
+                1: [
+                    { q: "Which word rhymes with 'cat'?", opts: ["dog", "hat", "cup", "sun"], a: "hat" },
+                    { q: "Which letter starts a sentence?", opts: ["Full stop", "Capital letter", "Comma", "Space"], a: "Capital letter" },
+                    { q: "Pick the right Year 1 spelling:", opts: ["sed", "said", "siad", "saed"], a: "said" },
+                    { q: "Pick the right Year 1 spelling:", opts: ["frend", "freind", "friend", "frind"], a: "friend" }
+                ],
+                2: [
+                    { q: "Which word is a noun (naming word)?", opts: ["jump", "happy", "apple", "quickly"], a: "apple" },
+                    { q: "Which punctuation ends a question?", opts: [".", "!", "?", ","], a: "?" },
+                    { q: "Pick the right Year 2 spelling:", opts: ["becos", "becaus", "because", "beacuse"], a: "because" },
+                    { q: "Which word is a verb (doing word)?", opts: ["run", "blue", "table", "soft"], a: "run" }
+                ]
+            },
+            science: {
+                1: [
+                    { q: "Which season is usually the coldest in the UK?", opts: ["Summer", "Spring", "Winter", "Autumn"], a: "Winter" },
+                    { q: "Which animal is a carnivore (eats meat)?", opts: ["Cow", "Lion", "Rabbit", "Sheep"], a: "Lion" },
+                    { q: "What do plants need to grow?", opts: ["Water & Sunlight", "Crisps", "Juice", "Toys"], a: "Water & Sunlight" },
+                    { q: "Which part of a plant drinks water from the soil?", opts: ["Flower", "Leaf", "Roots", "Petal"], a: "Roots" }
+                ],
+                2: [
+                    { q: "Best material for making a window?", opts: ["Wood", "Glass", "Fabric", "Paper"], a: "Glass" },
+                    { q: "Where does a polar bear live?", opts: ["Desert", "Rainforest", "Arctic", "Ocean"], a: "Arctic" },
+                    { q: "Which of these is a living thing?", opts: ["Rock", "Oak Tree", "Toy Car", "Spoon"], a: "Oak Tree" },
+                    { q: "Which material is waterproof?", opts: ["Paper", "Tissue", "Plastic", "Cotton"], a: "Plastic" }
+                ]
+            },
+            geography: {
+                1: [
+                    { q: "Which country does this flag belong to?", visual: `<img src="https://flagcdn.com/w160/gb.png" alt="United Kingdom flag" class="h-24 rounded-xl shadow border border-slate-200">`, opts: ["United Kingdom", "France", "India", "Japan"], a: "United Kingdom" },
+                    { q: "What is the capital of the United Kingdom?", visual: `<span class="text-6xl">🎡</span>`, opts: ["Manchester", "London", "Paris", "Cardiff"], a: "London" },
+                    { q: "Which country does this flag belong to?", visual: `<img src="https://flagcdn.com/w160/fr.png" alt="France flag" class="h-24 rounded-xl shadow border border-slate-200">`, opts: ["Spain", "Italy", "France", "Germany"], a: "France" },
+                    { q: "Which country does this flag belong to?", visual: `<img src="https://flagcdn.com/w160/in.png" alt="India flag" class="h-24 rounded-xl shadow border border-slate-200">`, opts: ["India", "Ireland", "Italy", "Mexico"], a: "India" }
+                ],
+                2: [
+                    { q: "What is the capital city of India?", visual: `<img src="https://flagcdn.com/w160/in.png" alt="India flag" class="h-24 rounded-xl shadow border border-slate-200">`, opts: ["Mumbai", "New Delhi", "Goa", "London"], a: "New Delhi" },
+                    { q: "Which country has this flag?", visual: `<img src="https://flagcdn.com/w160/jp.png" alt="Japan flag" class="h-24 rounded-xl shadow border border-slate-200">`, opts: ["China", "Japan", "Australia", "Canada"], a: "Japan" },
+                    { q: "What is the capital city of France?", visual: `<span class="text-6xl">🗼</span>`, opts: ["Rome", "Madrid", "Paris", "Berlin"], a: "Paris" },
+                    { q: "What is the capital city of Australia?", visual: `<img src="https://flagcdn.com/w160/au.png" alt="Australia flag" class="h-24 rounded-xl shadow border border-slate-200">`, opts: ["Sydney", "Melbourne", "Canberra", "Perth"], a: "Canberra" }
+                ]
+            },
+            art: {
+                1: [
+                    { q: "What colour do you get when you mix Red and Yellow?", visual: `<div class="flex items-center space-x-3 text-2xl font-bold"><div class="w-12 h-12 rounded-full bg-red-500"></div><span>+</span><div class="w-12 h-12 rounded-full bg-yellow-400"></div><span>=</span><div class="w-12 h-12 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400">?</div></div>`, opts: ["Orange", "Green", "Purple", "Brown"], a: "Orange" },
+                    { q: "What colour do you get when you mix Blue and Yellow?", visual: `<div class="flex items-center space-x-3 text-2xl font-bold"><div class="w-12 h-12 rounded-full bg-blue-500"></div><span>+</span><div class="w-12 h-12 rounded-full bg-yellow-400"></div><span>=</span><div class="w-12 h-12 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400">?</div></div>`, opts: ["Green", "Orange", "Pink", "Black"], a: "Green" },
+                    { q: "What comes next in this pattern?", visual: `<div class="text-4xl tracking-widest bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200">🔴 🔵 🔴 🔵 ❓</div>`, opts: ["Red Circle (🔴)", "Yellow Star (⭐)", "Green Square (🟩)", "Blue Circle (🔵)"], a: "Red Circle (🔴)" },
+                    { q: "Which three colours are PRIMARY colours?", visual: `<div class="flex space-x-2"><div class="w-9 h-9 rounded-full bg-red-500"></div><div class="w-9 h-9 rounded-full bg-yellow-400"></div><div class="w-9 h-9 rounded-full bg-blue-500"></div></div>`, opts: ["Red, Yellow & Blue", "Green, Orange & Purple", "Black, White & Grey", "Pink, Brown & Gold"], a: "Red, Yellow & Blue" }
+                ],
+                2: [
+                    { q: "What colour do you get when you mix Red and Blue?", visual: `<div class="flex items-center space-x-3 text-2xl font-bold"><div class="w-12 h-12 rounded-full bg-red-500"></div><span>+</span><div class="w-12 h-12 rounded-full bg-blue-500"></div><span>=</span><div class="w-12 h-12 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400">?</div></div>`, opts: ["Purple", "Green", "Orange", "Turquoise"], a: "Purple" },
+                    { q: "What happens when you add White to Red paint?", visual: `<div class="flex items-center space-x-3 text-2xl font-bold"><div class="w-12 h-12 rounded-full bg-red-500"></div><span>+</span><div class="w-12 h-12 rounded-full bg-white border border-slate-300"></div><span>=</span><div class="w-12 h-12 rounded-full bg-pink-200 border-2 border-dashed border-pink-300 flex items-center justify-center text-pink-500">?</div></div>`, opts: ["A lighter tint (Pink)", "A darker shade", "Green", "Yellow"], a: "A lighter tint (Pink)" },
+                    { q: "Which of these is a WARM colour?", visual: `<div class="text-5xl">☀️🔥</div>`, opts: ["Orange", "Blue", "Ice Grey", "Dark Green"], a: "Orange" },
+                    { q: "Complete this repeating shape pattern:", visual: `<div class="text-4xl tracking-widest bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200">🔺 🔺 🟦 🔺 🔺 ❓</div>`, opts: ["Blue Square (🟦)", "Red Triangle (🔺)", "Green Circle (🟢)", "Yellow Star (⭐)"], a: "Blue Square (🟦)" }
+                ]
+            },
+            history: {
+                1: [
+                    { q: "What happened after the Great Fire of London (1666)?", visual: `<div class="text-3xl tracking-wide bg-amber-50 px-5 py-3 rounded-2xl border border-amber-200">🥖 Bakery ➡️ 🔥 Fire ➡️ ❓</div>`, opts: ["Houses were rebuilt with brick", "Dinosaurs arrived", "Aeroplanes flew over", "People built castles"], a: "Houses were rebuilt with brick" },
+                    { q: "Which of these toys is from the PAST?", visual: `<div class="text-5xl">🪆 🧸 vs 🎮</div>`, opts: ["Wooden spinning top", "Video game console", "Tablet computer", "Hoverboard"], a: "Wooden spinning top" },
+                    { q: "Who lived in big stone castles long ago?", visual: `<div class="text-5xl">🏰 ⚔️ 👑</div>`, opts: ["Kings, Queens & Knights", "Astronauts", "Robots", "Train drivers"], a: "Kings, Queens & Knights" },
+                    { q: "Which travel invention came FIRST?", visual: `<div class="text-4xl bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200">🐎 ? ➡️ 🚂 ? ➡️ ✈️ ?</div>`, opts: ["Horse & cart", "Steam train", "Aeroplane", "Rocket ship"], a: "Horse & cart" }
+                ],
+                2: [
+                    { q: "Why did the Great Fire of London spread so quickly?", visual: `<div class="text-4xl bg-amber-50 px-5 py-3 rounded-2xl border border-amber-200">🏠🔥🏠🔥 + 💨</div>`, opts: ["Wooden houses were very close together", "It was snowing", "Houses were made of glass", "There were too many fire engines"], a: "Wooden houses were very close together" },
+                    { q: "Which famous nurse helped soldiers with a lamp?", visual: `<div class="text-5xl">👩‍⚕️ 🪔 🏥</div>`, opts: ["Florence Nightingale", "Queen Victoria", "Amelia Earhart", "Marie Curie"], a: "Florence Nightingale" },
+                    { q: "Which came FIRST in history?", visual: `<div class="text-4xl bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200">🦖 ? ➡️ 🏰 ? ➡️ 🚀 ?</div>`, opts: ["Dinosaurs", "Castles & Knights", "Space Rockets", "Smartphones"], a: "Dinosaurs" },
+                    { q: "What did Samuel Pepys write during the Great Fire?", visual: `<div class="text-5xl">📜 🪶 🕯️</div>`, opts: ["A famous diary", "An email", "A comic book", "A text message"], a: "A famous diary" }
+                ]
+            }
+        };
+
+        // --- 4. DAILY PROCEDURAL GENERATORS (MATHS & SPINNING UK COINS) ---
+        function generateDailyMaths(year, rand) {
+            const qs = [];
+            for (let i = 0; i < 4; i++) {
+                let a, b, ans, qText;
+                if (year === 1) {
+                    a = Math.floor(rand() * 11) + 1;
+                    b = Math.floor(rand() * 10) + 1;
+                    if (rand() > 0.4) { ans = a + b; qText = `What is ${a} + ${b}?`; }
+                    else { const big = Math.max(a, b) + 5, small = Math.min(a, b); ans = big - small; qText = `What is ${big} - ${small}?`; }
+                } else {
+                    if (rand() < 0.5) { const t = [2, 5, 10]; a = t[Math.floor(rand() * t.length)]; b = Math.floor(rand() * 10) + 1; ans = a * b; qText = `What is ${a} × ${b}?`; }
+                    else { a = Math.floor(rand() * 40) + 10; b = Math.floor(rand() * 20) + 5; ans = a + b; qText = `What is ${a} + ${b}?`; }
+                }
+                let opts = new Set([ans]);
+                while (opts.size < 4) { const f = ans + Math.floor(rand() * 7) - 3; if (f >= 0 && f !== ans) opts.add(f); }
+                qs.push({ q: qText, opts: shuffleWithSeed([...opts].map(String), rand), a: String(ans) });
+            }
+            return qs;
+        }
+        function generateDailyCurrency(year, rand) {
+            const pool = year === 1 ? [1, 2, 5, 10] : [5, 10, 20, 50];
+            const qs = [];
+            for (let i = 0; i < 3; i++) {
+                const c1 = pool[Math.floor(rand() * pool.length)];
+                const c2 = pool[Math.floor(rand() * pool.length)];
+                const total = c1 + c2;
+                const coinHTML = (val) => {
+                    const bg = val <= 2 ? 'bg-amber-600 text-white border-amber-700' : 'bg-slate-200 text-slate-800 border-slate-400';
+                    return `<div class="anim-coin w-16 h-16 rounded-full ${bg} items-center justify-center font-bold text-lg border-4 shadow-md">${val}p</div>`;
+                };
+                let opts = new Set([total]);
+                while (opts.size < 4) { const f = total + (Math.floor(rand() * 5) - 2) * (year === 1 ? 1 : 5); if (f > 0 && f !== total) opts.add(f); }
+                qs.push({ q: "How much money is shown here?", visual: `<div class="flex space-x-4">${coinHTML(c1)}${coinHTML(c2)}</div>`, opts: shuffleWithSeed([...opts].map(v => `${v}p`), rand), a: `${total}p` });
+            }
+            return qs;
+        }
+
+        // --- 5. STATE & STORAGE ---
+        let currentYear = 1;
+        let currentJokeIdx = getDailySeed() % JOKES.length;
+        let activeWord = DAILY_WORDS[getDailySeed() % DAILY_WORDS.length];
+        let activeFlag = DAILY_FLAGS[getDailySeed() % DAILY_FLAGS.length];
+        let activeStory = DAILY_STORIES[getDailySeed() % DAILY_STORIES.length];
+        let activeSubject = '';
+        let activeQuestions = [];
+        let qIndex = 0;
+
+        const ALL_MODULES = ['maths', 'english', 'science', 'currency', 'geography', 'art', 'history', 'coders'];
+        const defaultStats = {
+            stars: 0, totalAnswered: 0, totalCorrect: 0, streak: 0,
+            lastActiveDate: null, completedTodayDate: getTodayStr(), completedTodayModules: [],
+            subjects: {
+                maths: { c: 0, t: 0, label: 'Maths Adventure' },
+                english: { c: 0, t: 0, label: 'English & Phonics' },
+                science: { c: 0, t: 0, label: 'Science Discovery' },
+                currency: { c: 0, t: 0, label: 'Currency & Coins' },
+                geography: { c: 0, t: 0, label: 'Flags & Capitals' },
+                art: { c: 0, t: 0, label: 'Art & Colour Magic' },
+                history: { c: 0, t: 0, label: 'History Detectives' },
+                coders: { c: 0, t: 0, label: 'Little Coders' }
+            },
+            log: []
+        };
+
+        let stats = JSON.parse(localStorage.getItem('miraan_wonderlearn_v3')) || defaultStats;
+
+        function saveStats() {
+            localStorage.setItem('miraan_wonderlearn_v3', JSON.stringify(stats));
+            document.getElementById('total-stars').innerText = stats.stars;
+            document.getElementById('header-streak').innerText = stats.streak;
+        }
+        function syncDailyState() {
+            const today = getTodayStr();
+            if (stats.completedTodayDate !== today) {
+                stats.completedTodayDate = today;
+                stats.completedTodayModules = [];
+                saveStats();
+            }
+            updateHomeUI();
+        }
+        function recordDailyActivity(subjectCompleted = null) {
+            const today = getTodayStr(), yesterday = getYesterdayStr();
+            if (stats.lastActiveDate !== today) {
+                stats.streak = (stats.lastActiveDate === yesterday) ? (stats.streak || 0) + 1 : 1;
+                stats.lastActiveDate = today;
+            }
+            if (subjectCompleted && !stats.completedTodayModules.includes(subjectCompleted)) {
+                stats.completedTodayModules.push(subjectCompleted);
+            }
+            saveStats();
+            updateHomeUI();
+        }
+        function updateHomeUI() {
+            const doneCount = stats.completedTodayModules.length;
+            const totalMods = ALL_MODULES.length;
+            document.getElementById('daily-goal-text').innerText = `${doneCount} / ${totalMods} modules done`;
+            document.getElementById('daily-goal-bar').style.width = `${Math.min(100, Math.round((doneCount / totalMods) * 100))}%`;
+
+            ALL_MODULES.forEach(mod => {
+                const badge = document.getElementById(`badge-${mod}`);
+                if (badge) badge.classList.toggle('hidden', !stats.completedTodayModules.includes(mod));
+            });
+
+            const todaySticker = DAILY_STICKERS[getDailySeed() % DAILY_STICKERS.length];
+            const icon = document.getElementById('daily-sticker-icon');
+            const label = document.getElementById('daily-sticker-label');
+            const box = document.getElementById('daily-sticker-box');
+            icon.innerText = todaySticker;
+            if (doneCount >= totalMods) {
+                icon.classList.remove('opacity-40'); icon.classList.add('animate-pop');
+                label.innerText = "Unlocked Today!";
+                box.className = "flex items-center space-x-2 bg-amber-50 px-4 py-2.5 rounded-2xl border border-amber-300 min-w-[175px] justify-center";
+            } else {
+                icon.classList.add('opacity-40'); label.innerText = `Finish all ${totalMods}!`;
+                box.className = "flex items-center space-x-2 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-100 min-w-[175px] justify-center";
+            }
+        }
+
+        // --- 6. UI, LEARNING CARDS, JOKE, STORY & QUIZ ---
+        function showView(v) {
+            window.speechSynthesis && window.speechSynthesis.cancel();
+            ['home', 'quiz', 'coders', 'parent'].forEach(id => document.getElementById(`view-${id}`).classList.add('hidden'));
+            document.getElementById(`view-${v}`).classList.remove('hidden');
+            if (v === 'parent') renderParentDashboard();
+            if (v === 'home') updateHomeUI();
+        }
+        function setYear(yr) {
+            currentYear = yr;
+            document.getElementById('btn-y1').className = yr === 1 ? "px-4 py-2 rounded-xl font-semibold text-sm transition bg-teal-600 text-white" : "px-4 py-2 rounded-xl font-semibold text-sm transition text-slate-600 hover:bg-slate-50";
+            document.getElementById('btn-y2').className = yr === 2 ? "px-4 py-2 rounded-xl font-semibold text-sm transition bg-teal-600 text-white" : "px-4 py-2 rounded-xl font-semibold text-sm transition text-slate-600 hover:bg-slate-50";
+        }
+        function loadDailyLearning() {
+            document.getElementById('wotd-word').innerText = activeWord.word;
+            document.getElementById('wotd-meaning').innerText = activeWord.meaning;
+            document.getElementById('wotd-example').innerText = `"${activeWord.example}"`;
+            const img = document.getElementById('fotd-img');
+            img.src = `https://flagcdn.com/w160/${activeFlag.code.toLowerCase()}.png`;
+            img.alt = `${activeFlag.country} flag`;
+            document.getElementById('fotd-country').innerText = activeFlag.country;
+            document.getElementById('fotd-capital').innerText = activeFlag.capital;
+            document.getElementById('fotd-fact').innerText = activeFlag.fact;
+        }
+        function loadJoke() {
+            document.getElementById('joke-q').innerText = JOKES[currentJokeIdx].q;
+            document.getElementById('joke-a').innerText = JOKES[currentJokeIdx].a;
+            document.getElementById('joke-a').classList.add('hidden');
+            document.getElementById('btn-reveal-joke').classList.remove('hidden');
+        }
+        function revealJoke() { document.getElementById('joke-a').classList.remove('hidden'); document.getElementById('btn-reveal-joke').classList.add('hidden'); }
+        function nextJoke() { currentJokeIdx = (currentJokeIdx + 1) % JOKES.length; loadJoke(); }
+        function loadDailyStory() {
+            document.getElementById('story-title').innerText = activeStory.title;
+            document.getElementById('story-visual').innerText = activeStory.visual;
+            document.getElementById('story-text').innerText = activeStory.text;
+            document.getElementById('story-moral').innerText = activeStory.moral;
+        }
+        function startQuiz(subject) {
+            activeSubject = subject;
+            const rand = createSeededRandom(getDailySeed() + subject.length * 99 + currentYear);
+            if (subject === 'maths') activeQuestions = generateDailyMaths(currentYear, rand);
+            else if (subject === 'currency') activeQuestions = generateDailyCurrency(currentYear, rand);
+            else activeQuestions = shuffleWithSeed(POOLS[subject][currentYear], rand).slice(0, 4);
+            qIndex = 0;
+            showView('quiz');
+            renderQuestion();
+        }
+        function renderQuestion() {
+            const qObj = activeQuestions[qIndex];
+            document.getElementById('quiz-badge').innerText = `Year ${currentYear} • ${stats.subjects[activeSubject].label}`;
+            document.getElementById('quiz-progress').innerText = `Question ${qIndex + 1} of ${activeQuestions.length}`;
+            document.getElementById('quiz-question').innerText = qObj.q;
+            const visEl = document.getElementById('quiz-visual');
+            if (qObj.visual) {
+                visEl.innerHTML = convertFlagEmojisToImages(qObj.visual);
+                visEl.classList.remove('hidden');
+            } else {
+                visEl.classList.add('hidden');
+            }
+            const optsEl = document.getElementById('quiz-options');
+            optsEl.innerHTML = '';
+            qObj.opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.className = "py-4 px-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 font-semibold text-lg text-slate-700 transition";
+                btn.onclick = () => checkAnswer(opt, btn, qObj.a);
+                optsEl.appendChild(btn);
+            });
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('btn-next-q').classList.add('hidden');
+        }
+        function checkAnswer(selected, btnEl, correct) {
+            document.getElementById('quiz-options').querySelectorAll('button').forEach(b => b.disabled = true);
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+            const isCorrect = selected === correct;
+            stats.totalAnswered++;
+            stats.subjects[activeSubject].t++;
+            if (isCorrect) {
+                btnEl.className = "py-4 px-5 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-800 font-bold text-lg animate-pop";
+                fb.className = "mt-6 p-4 rounded-2xl text-center font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+                fb.innerText = "🌟 Brilliant job, Miraan! You earned 1 star!";
+                stats.stars++; stats.totalCorrect++; stats.subjects[activeSubject].c++;
+                if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+            } else {
+                btnEl.className = "py-4 px-5 rounded-2xl border-2 border-rose-400 bg-rose-100 text-rose-800 font-semibold text-lg";
+                fb.className = "mt-6 p-4 rounded-2xl text-center font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+                fb.innerText = `Good try, Miraan! The right answer was: ${correct}`;
+            }
+            const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            stats.log.unshift(`[${t}] Year ${currentYear} ${stats.subjects[activeSubject].label}: ${isCorrect ? 'Correct ✅' : 'Practice needed ❌'}`);
+            if (stats.log.length > 20) stats.log.pop();
+            recordDailyActivity();
+            document.getElementById('btn-next-q').classList.remove('hidden');
+        }
+        function nextQuestion() {
+            qIndex++;
+            if (qIndex < activeQuestions.length) renderQuestion();
+            else { recordDailyActivity(activeSubject); showView('home'); }
+        }
+
+        // --- 7. LITTLE CODERS 3x3 ENGINE ---
+        const CODER_PUZZLES = [
+            { start: [2, 0], goal: [0, 2], rocks: [[1, 1]] },
+            { start: [0, 0], goal: [2, 2], rocks: [[0, 1], [2, 0]] },
+            { start: [2, 2], goal: [0, 0], rocks: [[1, 2], [1, 0]] }
+        ];
+        const ARROWS = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
+        let coderIdx = 0;
+        let coderMoves = [];
+        let botPos = [2, 0];
+
+        function startCoders() {
+            coderIdx = 0;
+            loadCoderPuzzle();
+            showView('coders');
+        }
+        function loadCoderPuzzle() {
+            const p = CODER_PUZZLES[coderIdx];
+            botPos = [...p.start];
+            coderMoves = [];
+            document.getElementById('coders-level').innerText = `Puzzle ${coderIdx + 1} of ${CODER_PUZZLES.length}`;
+            document.getElementById('coders-feedback').classList.add('hidden');
+            document.getElementById('btn-next-puzzle').classList.add('hidden');
+            document.getElementById('btn-run-code').disabled = false;
+            renderCoderGrid();
+            renderCoderQueue();
+        }
+        function renderCoderGrid() {
+            const p = CODER_PUZZLES[coderIdx];
+            const grid = document.getElementById('coders-grid');
+            grid.innerHTML = '';
+            for (let r = 0; r < 3; r++) {
+                for (let c = 0; c < 3; c++) {
+                    const isBot = botPos[0] === r && botPos[1] === c;
+                    const isGoal = p.goal[0] === r && p.goal[1] === c;
+                    const isRock = p.rocks.some(rk => rk[0] === r && rk[1] === c);
+                    const cell = document.createElement('div');
+                    cell.className = `h-[72px] rounded-2xl flex items-center justify-center text-3xl border-2 transition-all ${
+                        isBot ? 'bg-violet-100 border-violet-400' :
+                        isGoal ? 'bg-amber-50 border-amber-300' :
+                        isRock ? 'bg-slate-200 border-slate-300' : 'bg-slate-50 border-slate-200'
+                    }`;
+                    cell.innerText = isBot ? '🤖' : isGoal ? '⭐' : isRock ? '🪨' : '';
+                    grid.appendChild(cell);
+                }
+            }
+        }
+        function addMove(dir) {
+            if (coderMoves.length >= 8) return;
+            coderMoves.push(dir);
+            renderCoderQueue();
+        }
+        function clearMoves() {
+            const p = CODER_PUZZLES[coderIdx];
+            botPos = [...p.start];
+            coderMoves = [];
+            document.getElementById('coders-feedback').classList.add('hidden');
+            document.getElementById('btn-run-code').disabled = false;
+            renderCoderGrid();
+            renderCoderQueue();
+        }
+        function renderCoderQueue() {
+            const q = document.getElementById('coders-queue');
+            q.innerHTML = coderMoves.length
+                ? coderMoves.map(m => `<span class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-lg shadow-sm">${ARROWS[m]}</span>`).join('')
+                : `<span class="text-xs text-slate-400">Your arrows will appear here...</span>`;
+        }
+        function runCoders() {
+            if (!coderMoves.length) return;
+            const p = CODER_PUZZLES[coderIdx];
+            botPos = [...p.start];
+            document.getElementById('btn-run-code').disabled = true;
+            const fb = document.getElementById('coders-feedback');
+            fb.classList.add('hidden');
+
+            let step = 0;
+            const timer = setInterval(() => {
+                if (step >= coderMoves.length) {
+                    clearInterval(timer);
+                    const won = botPos[0] === p.goal[0] && botPos[1] === p.goal[1];
+                    fb.classList.remove('hidden');
+                    stats.totalAnswered++;
+                    stats.subjects.coders.t++;
+                    if (won) {
+                        fb.className = "mt-4 p-3 rounded-2xl text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+                        fb.innerText = "🌟 Awesome coding, Miraan! The robot reached the star!";
+                        stats.stars++; stats.totalCorrect++; stats.subjects.coders.c++;
+                        if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+                        document.getElementById('btn-next-puzzle').classList.remove('hidden');
+                        recordDailyActivity();
+                    } else {
+                        fb.className = "mt-4 p-3 rounded-2xl text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+                        fb.innerText = "Almost! Tap Clear and try a different set of arrows.";
+                        document.getElementById('btn-run-code').disabled = false;
+                    }
+                    return;
+                }
+                const dir = coderMoves[step];
+                let [nr, nc] = botPos;
+                if (dir === 'up') nr--;
+                if (dir === 'down') nr++;
+                if (dir === 'left') nc--;
+                if (dir === 'right') nc++;
+                const out = nr < 0 || nr > 2 || nc < 0 || nc > 2;
+                const hitRock = p.rocks.some(rk => rk[0] === nr && rk[1] === nc);
+                if (out || hitRock) {
+                    clearInterval(timer);
+                    fb.classList.remove('hidden');
+                    fb.className = "mt-4 p-3 rounded-2xl text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200";
+                    fb.innerText = hitRock ? "Oops! Bump into a rock! Try going around it." : "Oops! Stay inside the grid! Try again.";
+                    document.getElementById('btn-run-code').disabled = false;
+                    return;
+                }
+                botPos = [nr, nc];
+                renderCoderGrid();
+                step++;
+            }, 450);
+        }
+        function nextCoderPuzzle() {
+            coderIdx++;
+            if (coderIdx < CODER_PUZZLES.length) loadCoderPuzzle();
+            else { recordDailyActivity('coders'); showView('home'); }
+        }
+
+        // --- 8. PARENT DASHBOARD ---
+        function openParentModal() {
+            document.getElementById('parent-modal').classList.remove('hidden');
+            document.getElementById('parent-modal').classList.add('flex');
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-error').classList.add('hidden');
+        }
+        function closeParentModal() {
+            document.getElementById('parent-modal').classList.add('hidden');
+            document.getElementById('parent-modal').classList.remove('flex');
+        }
+        function verifyPin() {
+            if (document.getElementById('pin-input').value === '1234') { closeParentModal(); showView('parent'); }
+            else document.getElementById('pin-error').classList.remove('hidden');
+        }
+        function renderParentDashboard() {
+            document.getElementById('p-streak').innerText = `${stats.streak} ${stats.streak === 1 ? 'day' : 'days'}`;
+            document.getElementById('p-stars').innerText = stats.stars;
+            document.getElementById('p-answered').innerText = stats.totalAnswered;
+            const acc = stats.totalAnswered === 0 ? 0 : Math.round((stats.totalCorrect / stats.totalAnswered) * 100);
+            document.getElementById('p-accuracy').innerText = `${acc}%`;
+            const bd = document.getElementById('parent-breakdown');
+            bd.innerHTML = '';
+            Object.values(stats.subjects).forEach(sub => {
+                const pct = sub.t === 0 ? 0 : Math.round((sub.c / sub.t) * 100);
+                bd.innerHTML += `<div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-700">${sub.label}</span><span class="text-slate-500">${sub.c} / ${sub.t} (${pct}%)</span></div><div class="w-full bg-slate-100 rounded-full h-2.5"><div class="bg-teal-500 h-2.5 rounded-full transition-all" style="width: ${pct}%"></div></div></div>`;
+            });
+            const logEl = document.getElementById('parent-log');
+            logEl.innerHTML = stats.log.length ? stats.log.map(i => `<li class="border-b border-slate-100 pb-1">${i}</li>`).join('') : `<li class="text-slate-400">No activity recorded yet.</li>`;
+        }
+        function resetProgress() {
+            if (confirm("Are you sure you want to reset all saved progress?")) {
+                stats = JSON.parse(JSON.stringify(defaultStats));
+                stats.completedTodayDate = getTodayStr();
+                saveStats(); renderParentDashboard();
+            }
+        }
+
+        // --- 9. DAILY AI CONTENT LOADER (Reads daily_questions.json) ---
+        async function loadAIDailyContent() {
+            try {
+                const res = await fetch(`./daily_questions.json?v=${getDailySeed()}`);
+                if (!res.ok) return;
+                const aiData = await res.json();
+
+                ['english', 'science', 'geography', 'art', 'history'].forEach(k => {
+                    if (aiData[k]) POOLS[k] = aiData[k];
+                });
+                if (aiData.word_of_day && aiData.word_of_day.word) activeWord = aiData.word_of_day;
+                if (aiData.flag_of_day && aiData.flag_of_day.code) activeFlag = aiData.flag_of_day;
+                loadDailyLearning();
+
+                if (aiData.joke && aiData.joke.q) { JOKES.unshift(aiData.joke); currentJokeIdx = 0; loadJoke(); }
+                if (aiData.story && aiData.story.title) { activeStory = aiData.story; loadDailyStory(); }
+                if (aiData.weekly_focus) {
+                    document.getElementById('pf-y1').innerText = aiData.weekly_focus.year1 || 'Default UK Year 1';
+                    document.getElementById('pf-y2').innerText = aiData.weekly_focus.year2 || 'Default UK Year 2';
+                    document.getElementById('pf-geo').innerText = aiData.weekly_focus.geography || 'World Flags & Capitals';
+                }
+            } catch (e) { console.log("Using built-in offline defaults today."); }
+        }
+
+        // Init
+        saveStats();
+        syncDailyState();
+        loadJoke();
+        loadDailyLearning();
+        loadDailyStory();
+        loadAIDailyContent();
+    </script>
+</body>
+</html>
