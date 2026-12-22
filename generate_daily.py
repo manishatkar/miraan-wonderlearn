@@ -2,9 +2,10 @@ from datetime import datetime
 import json
 import os
 import urllib.request
+import urllib.error
 
 API_KEY = os.environ["GEMINI_API_KEY"]
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={API_KEY}"
+URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={API_KEY}"
 
 focus = {
     "year1_focus": "General UK Year 1 curriculum",
@@ -94,7 +95,12 @@ req = urllib.request.Request(
     method="POST",
 )
 
-with urllib.request.urlopen(req) as resp:
+try:
+    with urllib.request.urlopen(req) as resp:
+        result = json.loads(resp.read().decode("utf-8"))
+except urllib.error.HTTPError as e:
+    print("API Error Body:", e.read().decode("utf-8"))
+    raise
   result = json.loads(resp.read().decode("utf-8"))
 
 data = json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
