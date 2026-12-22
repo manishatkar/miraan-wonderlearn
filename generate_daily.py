@@ -1,20 +1,27 @@
-from datetime import datetime
 import json
 import os
-import urllib.request
+import time
 import urllib.error
+import urllib.request
+from datetime import datetime, timezone
 
 API_KEY = os.environ["GEMINI_API_KEY"]
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={API_KEY}"
 
+MODELS_TO_TRY = [
+    "gemini-flash-latest",
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+]
+
+# Load weekly focus (uses safe defaults if weekly_focus.json is missing)
 focus = {
     "year1_focus": "General UK Year 1 curriculum",
     "year2_focus": "General UK Year 2 curriculum",
     "geography_focus": "World flags and capital cities",
 }
 if os.path.exists("weekly_focus.json"):
-  with open("weekly_focus.json", "r", encoding="utf-8") as f:
-    focus.update(json.load(f))
+    with open("weekly_focus.json", "r", encoding="utf-8") as f:
+        focus.update(json.load(f))
 
 prompt = f"""
 You are a friendly UK Primary School teacher for Year 1 and Year 2 (Key Stage 1).
@@ -88,21 +95,37 @@ payload = {
     "generationConfig": {"responseMimeType": "application/json"},
 }
 
-req = urllib.request.Request(
-    URL,
-    data=json.dumps(payload).encode("utf-8"),
-    headers={"Content-Type": "application/json"},
-    method="POST",
-)
-try:
-    with urllib.request.urlopen(req) as resp:
-        result = json.loads(resp.read().decode("utf-8"))
-except urllib.error.HTTPError as e:
-    print("API Error Body:", e.read().decode("utf-8"))
-    raise
+result = None
+for model in MODELS_TO_TRY:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    for attempt in range(2):
+        try:
+            print(f"Trying {model} (attempt {attempt + 1})...")
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8")
+            print(f"{model} returned HTTP {e.code}: {body}")
+            if e.code in (429, 500, 503) and attempt == 0:
+                time.sleep(5)
+                continue
+            break
+    if result is not None:
+        break
 
-data = json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
-data["date"] = datetime.utcnow().strftime("%Y-%m-%d")
+if result is None:
+    raise RuntimeError("All Gemini models were temporarily unavailable. Please re-run shortly.")
+
+raw_text = result["candidates"][0]["content"]["parts"][0]["text"]
+data = json.loads(raw_text)
+data["date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 with open("daily_questions.json", "w", encoding="utf-8") as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
