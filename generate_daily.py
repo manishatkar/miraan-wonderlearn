@@ -94,19 +94,17 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"},
     method="POST",
 )
-
 try:
     with urllib.request.urlopen(req) as resp:
         result = json.loads(resp.read().decode("utf-8"))
 except urllib.error.HTTPError as e:
     print("API Error Body:", e.read().decode("utf-8"))
     raise
-  result = json.loads(resp.read().decode("utf-8"))
 
 data = json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
 data["date"] = datetime.utcnow().strftime("%Y-%m-%d")
 
 with open("daily_questions.json", "w", encoding="utf-8") as f:
-  json.dump(data, f, indent=2, ensure_ascii=False)
+    json.dump(data, f, indent=2, ensure_ascii=False)
 
 print("Successfully updated daily_questions.json for", data["date"])
