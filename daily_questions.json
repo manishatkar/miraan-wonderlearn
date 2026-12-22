@@ -1,0 +1,483 @@
+{
+  "date": "2026-12-22",
+  "weekly_focus": {
+    "year1": "Number bonds to 20, phonics split digraphs (a_e, i_e), and UK seasons",
+    "year2": "2x and 5x times tables, silent letters, and animal habitats",
+    "geography": "European flags and capital cities"
+  },
+  "word_of_day": {
+    "word": "Breeze",
+    "meaning": "A gentle, cool wind",
+    "example": "Miraan felt a gentle breeze ruffle his hair in the park."
+  },
+  "flag_of_day": {
+    "country": "Italy",
+    "code": "it",
+    "capital": "Rome",
+    "fact": "The flag has green, white, and red stripes, just like the toppings on a tasty pizza!"
+  },
+  "joke": {
+    "q": "Why did the hedgehog cross the road?",
+    "a": "To see his flat mate!"
+  },
+  "story": {
+    "title": "Miraan and the Secret Garden Gate",
+    "visual": "🗝️ ➡️ 🚪 ➡️ 🌸 ➡️ 🦊",
+    "text": "One sunny morning, Miraan found an old silver key nestled under an oak tree. He tried it in the wooden garden gate and it clicked open with a cheerful creak! Inside was a hidden glade full of bright wild roses and a friendly fox cub curled up for a nap. Miraan smiled quietly, whispering hello so he would not disturb his new bushy-tailed friend.",
+    "moral": "Being gentle and observant helps us discover everyday wonders."
+  },
+  "english": {
+    "1": [
+      {
+        "q": "Which word uses the 'a_e' split digraph?",
+        "opts": [
+          "Bake",
+          "Book",
+          "Boat",
+          "Bark"
+        ],
+        "a": "Bake"
+      },
+      {
+        "q": "Which word has the 'i_e' split digraph sound like in 'kite'?",
+        "opts": [
+          "Kitten",
+          "Time",
+          "Pink",
+          "Fish"
+        ],
+        "a": "Time"
+      },
+      {
+        "q": "Fill in the missing letter to make the word: c _ k e",
+        "opts": [
+          "a",
+          "o",
+          "u",
+          "e"
+        ],
+        "a": "a"
+      },
+      {
+        "q": "What punctuation mark goes at the end of this sentence: 'Can Miraan see the kite'",
+        "opts": [
+          ".",
+          "?",
+          "!",
+          ","
+        ],
+        "a": "?"
+      }
+    ],
+    "2": [
+      {
+        "q": "Which silent letter is in the word 'knight'?",
+        "opts": [
+          "k",
+          "n",
+          "i",
+          "t"
+        ],
+        "a": "k"
+      },
+      {
+        "q": "Which silent letter is in the word 'write'?",
+        "opts": [
+          "w",
+          "r",
+          "t",
+          "e"
+        ],
+        "a": "w"
+      },
+      {
+        "q": "Which word has a silent 'b'?",
+        "opts": [
+          "Climb",
+          "Bat",
+          "Blue",
+          "Rob"
+        ],
+        "a": "Climb"
+      },
+      {
+        "q": "Which word is an adjective describing size?",
+        "opts": [
+          "Quickly",
+          "Enormous",
+          "Elephant",
+          "Walked"
+        ],
+        "a": "Enormous"
+      }
+    ]
+  },
+  "science": {
+    "1": [
+      {
+        "q": "In which UK season do leaves turn brown and fall from the trees?",
+        "opts": [
+          "Spring",
+          "Summer",
+          "Autumn",
+          "Winter"
+        ],
+        "a": "Autumn"
+      },
+      {
+        "q": "What season comes right after winter?",
+        "opts": [
+          "Spring",
+          "Summer",
+          "Autumn",
+          "Winter"
+        ],
+        "a": "Spring"
+      },
+      {
+        "q": "In the UK, which season usually has the longest and warmest days?",
+        "opts": [
+          "Winter",
+          "Summer",
+          "Autumn",
+          "Spring"
+        ],
+        "a": "Summer"
+      },
+      {
+        "q": "What kind of weather is most common in UK winter?",
+        "opts": [
+          "Hot sunshine",
+          "Cold frost and snow",
+          "Desert storms",
+          "Warm heatwaves"
+        ],
+        "a": "Cold frost and snow"
+      }
+    ],
+    "2": [
+      {
+        "q": "Which habitat is home to a camel?",
+        "opts": [
+          "Desert",
+          "Ocean",
+          "Rainforest",
+          "Arctic"
+        ],
+        "a": "Desert"
+      },
+      {
+        "q": "Where does a clownfish live?",
+        "opts": [
+          "Woodland pond",
+          "Coral reef in the ocean",
+          "Dry desert sand",
+          "Mountain cave"
+        ],
+        "a": "Coral reef in the ocean"
+      },
+      {
+        "q": "Why does a polar bear have thick white fur?",
+        "opts": [
+          "To stay warm and blend into the snow",
+          "To fly faster",
+          "To swim underwater without breathing",
+          "To climb tall trees"
+        ],
+        "a": "To stay warm and blend into the snow"
+      },
+      {
+        "q": "Which of these animals would you find in an English woodland habitat?",
+        "opts": [
+          "Kangaroo",
+          "Badger",
+          "Penguin",
+          "Giraffe"
+        ],
+        "a": "Badger"
+      }
+    ]
+  },
+  "geography": {
+    "1": [
+      {
+        "q": "What is the capital city of France?",
+        "visual": "<span class='text-7xl'>🇫🇷</span>",
+        "opts": [
+          "Paris",
+          "Rome",
+          "London",
+          "Madrid"
+        ],
+        "a": "Paris"
+      },
+      {
+        "q": "Which country has this green, white, and red striped flag?",
+        "visual": "<span class='text-7xl'>🇮🇹</span>",
+        "opts": [
+          "Italy",
+          "Germany",
+          "Spain",
+          "Norway"
+        ],
+        "a": "Italy"
+      },
+      {
+        "q": "What is the capital city of the United Kingdom?",
+        "visual": "<span class='text-7xl'>🇬🇧</span>",
+        "opts": [
+          "Edinburgh",
+          "Cardiff",
+          "Belfast",
+          "London"
+        ],
+        "a": "London"
+      },
+      {
+        "q": "What colours are on the flag of Spain?",
+        "visual": "<span class='text-7xl'>🇪🇸</span>",
+        "opts": [
+          "Red and yellow",
+          "Blue and white",
+          "Green and black",
+          "Pink and purple"
+        ],
+        "a": "Red and yellow"
+      }
+    ],
+    "2": [
+      {
+        "q": "What is the capital city of Germany?",
+        "visual": "<span class='text-7xl'>🇩🇪</span>",
+        "opts": [
+          "Berlin",
+          "Munich",
+          "Vienna",
+          "Brussels"
+        ],
+        "a": "Berlin"
+      },
+      {
+        "q": "This red flag with a yellow cross belongs to which Nordic country?",
+        "visual": "<span class='text-7xl'>🇸🇪</span>",
+        "opts": [
+          "Sweden",
+          "Finland",
+          "Iceland",
+          "Denmark"
+        ],
+        "a": "Sweden"
+      },
+      {
+        "q": "What is the capital city of Spain?",
+        "visual": "<span class='text-7xl'>🇪🇸</span>",
+        "opts": [
+          "Barcelona",
+          "Madrid",
+          "Lisbon",
+          "Seville"
+        ],
+        "a": "Madrid"
+      },
+      {
+        "q": "Which European country has this red, white, and blue horizontal striped flag?",
+        "visual": "<span class='text-7xl'>🇳🇱</span>",
+        "opts": [
+          "Netherlands",
+          "Poland",
+          "Greece",
+          "Portugal"
+        ],
+        "a": "Netherlands"
+      }
+    ]
+  },
+  "art": {
+    "1": [
+      {
+        "q": "Which colour do you get if you mix red and yellow paint?",
+        "visual": "<span class='text-5xl'>🎨</span>",
+        "opts": [
+          "Orange",
+          "Purple",
+          "Green",
+          "Blue"
+        ],
+        "a": "Orange"
+      },
+      {
+        "q": "What tool do artists use to squeeze and mix colours on?",
+        "visual": "<span class='text-5xl'>🎨</span>",
+        "opts": [
+          "Palette",
+          "Ruler",
+          "Compass",
+          "Scissors"
+        ],
+        "a": "Palette"
+      },
+      {
+        "q": "Which of these is a cool colour, like water and ice?",
+        "visual": "<span class='text-5xl'>❄️</span>",
+        "opts": [
+          "Blue",
+          "Red",
+          "Orange",
+          "Yellow"
+        ],
+        "a": "Blue"
+      },
+      {
+        "q": "What can Miraan use to draw thick, colourful lines that resist water?",
+        "visual": "<span class='text-5xl'>🖍️</span>",
+        "opts": [
+          "Wax crayon",
+          "Pencil lead",
+          "Chalk",
+          "Tissue paper"
+        ],
+        "a": "Wax crayon"
+      }
+    ],
+    "2": [
+      {
+        "q": "What do we call colours that sit opposite each other on the colour wheel?",
+        "visual": "<span class='text-5xl'>🎨</span>",
+        "opts": [
+          "Complementary colours",
+          "Primary colours",
+          "Pastel colours",
+          "Dark colours"
+        ],
+        "a": "Complementary colours"
+      },
+      {
+        "q": "What is it called when you stick different materials like paper and fabric onto a page?",
+        "visual": "<span class='text-5xl'>✂️</span>",
+        "opts": [
+          "Collage",
+          "Sculpture",
+          "Mosaic",
+          "Etching"
+        ],
+        "a": "Collage"
+      },
+      {
+        "q": "Which technique uses dots of colour to make a whole picture?",
+        "visual": "<span class='text-5xl'>🖌️</span>",
+        "opts": [
+          "Pointillism",
+          "Weaving",
+          "Clay modelling",
+          "Charcoal smudge"
+        ],
+        "a": "Pointillism"
+      },
+      {
+        "q": "What do we call a painting of everyday objects like fruit and bowls?",
+        "visual": "<span class='text-5xl'>🍎</span>",
+        "opts": [
+          "Still life",
+          "Self-portrait",
+          "Landscape",
+          "Abstract"
+        ],
+        "a": "Still life"
+      }
+    ]
+  },
+  "history": {
+    "1": [
+      {
+        "q": "Who used to live inside stone castles long ago?",
+        "visual": "<span class='text-5xl'>🏰</span>",
+        "opts": [
+          "Kings and Queens",
+          "Astronauts",
+          "Train drivers",
+          "Superheroes"
+        ],
+        "a": "Kings and Queens"
+      },
+      {
+        "q": "What was the deep ditch filled with water around a castle called?",
+        "visual": "<span class='text-5xl'>🏰</span>",
+        "opts": [
+          "Moat",
+          "Puddle",
+          "Canal",
+          "River"
+        ],
+        "a": "Moat"
+      },
+      {
+        "q": "Long ago before electric bulbs, what did people burn to see in the dark?",
+        "visual": "<span class='text-5xl'>🕯️</span>",
+        "opts": [
+          "Candles",
+          "Torches with batteries",
+          "Smartphones",
+          "Neon signs"
+        ],
+        "a": "Candles"
+      },
+      {
+        "q": "What did knights wear to protect themselves in battle?",
+        "visual": "<span class='text-5xl'>🛡️</span>",
+        "opts": [
+          "Metal armour",
+          "Raincoats",
+          "Woolly jumpers",
+          "T-shirts"
+        ],
+        "a": "Metal armour"
+      }
+    ],
+    "2": [
+      {
+        "q": "In which city did the Great Fire of 1666 take place?",
+        "visual": "<span class='text-5xl'>🔥</span>",
+        "opts": [
+          "London",
+          "York",
+          "Manchester",
+          "Bath"
+        ],
+        "a": "London"
+      },
+      {
+        "q": "Where did the Great Fire of London start?",
+        "visual": "<span class='text-5xl'>🍞</span>",
+        "opts": [
+          "A bakery on Pudding Lane",
+          "A castle tower",
+          "A royal ship",
+          "A blacksmith shop"
+        ],
+        "a": "A bakery on Pudding Lane"
+      },
+      {
+        "q": "Who wrote a famous diary describing the Great Fire of London?",
+        "visual": "<span class='text-5xl'>📜</span>",
+        "opts": [
+          "Samuel Pepys",
+          "William Shakespeare",
+          "King Henry VIII",
+          "Guy Fawkes"
+        ],
+        "a": "Samuel Pepys"
+      },
+      {
+        "q": "Why did houses in 1666 burn so quickly?",
+        "visual": "<span class='text-5xl'>🏚️</span>",
+        "opts": [
+          "They were made of wood and very close together",
+          "They were built of brick",
+          "They had metal roofs",
+          "They were made of stone"
+        ],
+        "a": "They were made of wood and very close together"
+      }
+    ]
+  }
+}
