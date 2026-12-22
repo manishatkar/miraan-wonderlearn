@@ -1,0 +1,16 @@
+{
+  "name": "Miraan's WonderLearn",
+  "short_name": "WonderLearn",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7F6",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F766E'/%3E%3Cpath fill='%23FDE047' d='M96 28l20 42 46 6-33 32 8 46-41-22-41 22 8-46-33-32 46-6z'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
