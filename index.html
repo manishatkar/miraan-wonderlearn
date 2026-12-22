@@ -7,6 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <button id="btn-mute" onclick="toggleSound()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-xl text-sm font-medium transition" title="Toggle Sound Effects">
+    🔊
+</button>
     <style>
         body {
             font-family: 'Fredoka', sans-serif;
@@ -510,7 +513,81 @@
         function speakDailyStory() {
             speak(`${activeStory.title}. ${activeStory.text} The moral of the story is: ${activeStory.moral}`);
         }
+        
+// --- WEB AUDIO API GENTLE SOUND EFFECTS ---
+let audioCtx = null;
+let soundEnabled = localStorage.getItem('miraan_sound_enabled') !== 'false';
 
+function getAudioCtx() {
+    if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
+function updateMuteButton() {
+    const btn = document.getElementById('btn-mute');
+    if (!btn) return;
+    btn.innerText = soundEnabled ? '🔊' : '🔇';
+    btn.title = soundEnabled ? 'Mute sound effects' : 'Unmute sound effects';
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    localStorage.setItem('miraan_sound_enabled', soundEnabled);
+    updateMuteButton();
+    if (soundEnabled) playTap();
+}
+
+function playTone(freq, startOffset, duration, type = 'sine', volume = 0.12) {
+    if (!soundEnabled) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+}
+
+// 1. Happy ascending 2-note chime for correct answers (C5 → E5 → G5)
+function playCorrect() {
+    playTone(523.25, 0.00, 0.22, 'sine', 0.12);
+    playTone(659.25, 0.10, 0.25, 'sine', 0.12);
+    playTone(783.99, 0.20, 0.35, 'sine', 0.10);
+}
+
+// 2. Soft low boop for wrong answers (gentle, not scary!)
+function playWrong() {
+    playTone(260, 0.00, 0.18, 'triangle', 0.09);
+    playTone(210, 0.12, 0.25, 'triangle', 0.08);
+}
+
+// 3. Cute robot step blip for Little Coders
+function playRobotStep() {
+    playTone(440, 0.00, 0.09, 'sine', 0.07);
+}
+
+// 4. Tiny click for buttons / arrow taps
+function playTap() {
+    playTone(580, 0.00, 0.05, 'sine', 0.05);
+}
         // --- 3. DEFAULT OFFLINE DATA ---
         const DAILY_STICKERS = ["🚀", "🦖", "🦄", "🦁", "🏆", "🌈", "⚽"];
         const JOKES = [
@@ -827,10 +904,12 @@
                 fb.innerText = "🌟 Brilliant job, Miraan! You earned 1 star!";
                 stats.stars++; stats.totalCorrect++; stats.subjects[activeSubject].c++;
                 if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+                playCorrect();
             } else {
                 btnEl.className = "py-4 px-5 rounded-2xl border-2 border-rose-400 bg-rose-100 text-rose-800 font-semibold text-lg";
                 fb.className = "mt-6 p-4 rounded-2xl text-center font-semibold bg-amber-50 text-amber-800 border border-amber-200";
                 fb.innerText = `Good try, Miraan! The right answer was: ${correct}`;
+                playWrong();
             }
             const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             stats.log.unshift(`[${t}] Year ${currentYear} ${stats.subjects[activeSubject].label}: ${isCorrect ? 'Correct ✅' : 'Practice needed ❌'}`);
@@ -1037,6 +1116,7 @@
         loadDailyLearning();
         loadDailyStory();
         loadAIDailyContent();
+        updateMuteButton();
     </script>
 </body>
 </html>
