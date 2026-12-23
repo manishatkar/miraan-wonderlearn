@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import time
 import urllib.error
 import urllib.request
@@ -132,6 +133,14 @@ if result is None:
 raw_text = result["candidates"][0]["content"]["parts"][0]["text"]
 data = json.loads(raw_text)
 data["date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+# Shuffle answer options for every quiz question so the correct answer isn't always first
+for subject in ("english", "science", "geography", "art", "history"):
+    if subject in data:
+        for year in ("1", "2"):
+            for q in data[subject].get(year, []):
+                if "opts" in q and isinstance(q["opts"], list):
+                    random.shuffle(q["opts"])
 
 with open("daily_questions.json", "w", encoding="utf-8") as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
