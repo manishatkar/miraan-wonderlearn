@@ -1091,7 +1091,18 @@ function playTap() {
                 const res = await fetch(`./daily_questions.json?v=${getDailySeed()}`);
                 if (!res.ok) return;
                 const aiData = await res.json();
-
+                
+// Reset today's mission checkboxes if a brand-new set of questions was pulled from GitHub
+const contentKey = `${data.date}_${data.word_of_day?.word || ''}_${data.story?.title || ''}`;
+if (stats.lastContentKey && stats.lastContentKey !== contentKey) {
+    stats.completedToday = [];
+    stats.lastContentKey = contentKey;
+    saveStats();
+} else if (!stats.lastContentKey) {
+    stats.lastContentKey = contentKey;
+    saveStats();
+}
+if (typeof updateHomeUI === 'function') updateHomeUI();
                 ['english', 'science', 'geography', 'art', 'history'].forEach(k => {
                     if (aiData[k]) POOLS[k] = aiData[k];
                 });
