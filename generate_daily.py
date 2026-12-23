@@ -56,6 +56,10 @@ Return ONLY valid JSON (no markdown fences, no extra text) using this exact stru
     "q": "Clean, silly kid-friendly joke setup?",
     "a": "Funny punchline!"
   }},
+"riddle": {{
+    "q": "Short, clever, kid-friendly riddle for a 6-year-old?",
+    "a": "Simple, fun answer!"
+  }},
   "story": {{
     "title": "Short playful title featuring Miraan",
     "visual": "4 emojis separated by arrows showing the story plot",
