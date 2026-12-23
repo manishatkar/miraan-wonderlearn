@@ -107,13 +107,19 @@ for model in MODELS_TO_TRY:
     for attempt in range(2):
         try:
             print(f"Trying {model} (attempt {attempt + 1})...")
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 result = json.loads(resp.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8")
             print(f"{model} returned HTTP {e.code}: {body}")
             if e.code in (429, 500, 503) and attempt == 0:
+                time.sleep(5)
+                continue
+            break
+        except (TimeoutError, urllib.error.URLError) as e:
+            print(f"{model} timed out or had a network error: {e}")
+            if attempt == 0:
                 time.sleep(5)
                 continue
             break
