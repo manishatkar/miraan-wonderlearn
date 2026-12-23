@@ -9,7 +9,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <button id="btn-mute" onclick="toggleSound()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-xl text-sm font-medium transition" title="Toggle Sound Effects">🔊</button>
     <style>
         body {
             font-family: 'Fredoka', sans-serif;
@@ -92,6 +91,7 @@
                     </svg>
                     <span id="total-stars">0</span>
                 </div>
+                <button id="btn-mute" onclick="toggleSound()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-xl text-sm font-medium transition" title="Toggle Sound Effects">🔊</button>
                 <button onclick="openParentModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-sm font-medium transition">
                     🔒 Parent
                 </button>
@@ -156,24 +156,29 @@
                     </button>
                 </div>
             </div>
-<!-- Riddle of the Day -->
-<div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
-    <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">🧩 Riddle of the Day</span>
-        <button onclick="readRiddle()" class="text-amber-700 hover:bg-amber-100 p-1.5 rounded-lg transition text-sm" title="Read riddle aloud">
-            🔊
-        </button>
-    </div>
-    <p id="daily-riddle-q" class="text-slate-800 font-semibold text-base leading-snug">
-        What has hands, but can't clap?
-    </p>
-    <p id="daily-riddle-a" class="text-amber-800 font-bold text-sm mt-3 hidden bg-white/80 rounded-xl px-3 py-2 border border-amber-200">
-        A clock! ⏰
-    </p>
-    <button id="btn-reveal-riddle" onclick="revealRiddle()" class="mt-3 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-        Show Answer
-    </button>
-</div>
+
+            <!-- Riddle of the Day -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start space-x-4">
+                <span class="text-3xl anim-float">🧩</span>
+                <div class="flex-grow">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Riddle of the Day</span>
+                        <button onclick="readRiddle()" class="text-xs bg-white/80 hover:bg-white text-amber-800 px-2.5 py-1 rounded-lg font-medium border border-amber-200">
+                            🔊 Read
+                        </button>
+                    </div>
+                    <p id="daily-riddle-q" class="font-semibold text-slate-800 mt-1 text-lg">
+                        What has hands, but can't clap?
+                    </p>
+                    <p id="daily-riddle-a" class="text-teal-700 font-medium mt-1 hidden">
+                        A clock! ⏰
+                    </p>
+                    <button id="btn-reveal-riddle" onclick="revealRiddle()" class="mt-2 text-sm bg-amber-200 hover:bg-amber-300 text-amber-900 px-3 py-1 rounded-lg font-medium transition">
+                        Show Answer
+                    </button>
+                </div>
+            </div>
+
             <!-- TODAY'S QUICK LEARNING (Before Quizzes) -->
             <div class="space-y-2.5">
                 <div class="flex items-center space-x-2 px-1">
@@ -292,7 +297,7 @@
                         <div class="anim-float">
                             <svg viewBox="0 0 64 64" class="w-11 h-11">
                                 <path d="M8 16c10-2 18 0 24 6v30c-6-6-14-8-24-6V16z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
-                                <path d="M56 16c-10-2-18 0-24 6v30c6-6 14-8 24-6V16z" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M56 16c-10-2 18 0-24 6v30c6-6 14-8 24-6V16z" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
                                 <path d="M15 24c4-.5 8 .5 11 2.5M15 31c4-.5 8 .5 11 2.5M49 24c-4-.5-8 .5-11 2.5M49 31c-4-.5-8 .5-11 2.5" stroke="#818CF8" stroke-width="2" stroke-linecap="round"/>
                             </svg>
                         </div>
@@ -530,99 +535,93 @@
         function speakDailyStory() {
             speak(`${activeStory.title}. ${activeStory.text} The moral of the story is: ${activeStory.moral}`);
         }
-
-    function revealRiddle() {
-    const ra = document.getElementById('daily-riddle-a');
-    const rb = document.getElementById('btn-reveal-riddle');
-    if (ra) ra.classList.remove('hidden');
-    if (rb) rb.classList.add('hidden');
-    if (typeof playTap === 'function') playTap();
-}
+        function revealRiddle() {
+            const ra = document.getElementById('daily-riddle-a');
+            const rb = document.getElementById('btn-reveal-riddle');
+            if (ra) ra.classList.remove('hidden');
+            if (rb) rb.classList.add('hidden');
+            if (typeof playTap === 'function') playTap();
+        }
         function readRiddle() {
-    const q = document.getElementById('daily-riddle-q')?.innerText || '';
-    const aEl = document.getElementById('daily-riddle-a');
-    const text = (aEl && !aEl.classList.contains('hidden'))
-        ? `${q} ... The answer is: ${aEl.innerText}`
-        : q;
-    if (typeof speakText === 'function') {
-        speakText(text);
-    }
-}
-        
-// --- WEB AUDIO API GENTLE SOUND EFFECTS ---
-let audioCtx = null;
-let soundEnabled = localStorage.getItem('miraan_sound_enabled') !== 'false';
+            const q = document.getElementById('daily-riddle-q')?.innerText || '';
+            const aEl = document.getElementById('daily-riddle-a');
+            const text = (aEl && !aEl.classList.contains('hidden'))
+                ? `${q} ... ${aEl.innerText}`
+                : q;
+            speak(text);
+        }
 
-function getAudioCtx() {
-    if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-    }
-    return audioCtx;
-}
+        // --- WEB AUDIO API GENTLE SOUND EFFECTS ---
+        let audioCtx = null;
+        let soundEnabled = localStorage.getItem('miraan_sound_enabled') !== 'false';
 
-function updateMuteButton() {
-    const btn = document.getElementById('btn-mute');
-    if (!btn) return;
-    btn.innerText = soundEnabled ? '🔊' : '🔇';
-    btn.title = soundEnabled ? 'Mute sound effects' : 'Unmute sound effects';
-}
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
 
-function toggleSound() {
-    soundEnabled = !soundEnabled;
-    localStorage.setItem('miraan_sound_enabled', soundEnabled);
-    updateMuteButton();
-    if (soundEnabled) playTap();
-}
+        function updateMuteButton() {
+            const btn = document.getElementById('btn-mute');
+            if (!btn) return;
+            btn.innerText = soundEnabled ? '🔊' : '🔇';
+            btn.title = soundEnabled ? 'Mute sound effects' : 'Unmute sound effects';
+        }
 
-function playTone(freq, startOffset, duration, type = 'sine', volume = 0.12) {
-    if (!soundEnabled) return;
-    const ctx = getAudioCtx();
-    if (!ctx) return;
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('miraan_sound_enabled', soundEnabled);
+            updateMuteButton();
+            if (soundEnabled) playTap();
+        }
 
-    const now = ctx.currentTime + startOffset;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+        function playTone(freq, startOffset, duration, type = 'sine', volume = 0.12) {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
 
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
+            const now = ctx.currentTime + startOffset;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
-}
+            osc.connect(gain);
+            gain.connect(ctx.destination);
 
-// 1. Happy ascending 2-note chime for correct answers (C5 → E5 → G5)
-function playCorrect() {
-    playTone(523.25, 0.00, 0.22, 'sine', 0.12);
-    playTone(659.25, 0.10, 0.25, 'sine', 0.12);
-    playTone(783.99, 0.20, 0.35, 'sine', 0.10);
-}
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
 
-// 2. Soft low boop for wrong answers (gentle, not scary!)
-function playWrong() {
-    playTone(260, 0.00, 0.18, 'triangle', 0.09);
-    playTone(210, 0.12, 0.25, 'triangle', 0.08);
-}
+        function playCorrect() {
+            playTone(523.25, 0.00, 0.22, 'sine', 0.12);
+            playTone(659.25, 0.10, 0.25, 'sine', 0.12);
+            playTone(783.99, 0.20, 0.35, 'sine', 0.10);
+        }
 
-// 3. Cute robot step blip for Little Coders
-function playRobotStep() {
-    playTone(440, 0.00, 0.09, 'sine', 0.07);
-}
+        function playWrong() {
+            playTone(260, 0.00, 0.18, 'triangle', 0.09);
+            playTone(210, 0.12, 0.25, 'triangle', 0.08);
+        }
 
-// 4. Tiny click for buttons / arrow taps
-function playTap() {
-    playTone(580, 0.00, 0.05, 'sine', 0.05);
-}
+        function playRobotStep() {
+            playTone(440, 0.00, 0.09, 'sine', 0.07);
+        }
+
+        function playTap() {
+            playTone(580, 0.00, 0.05, 'sine', 0.05);
+        }
+
         // --- 3. DEFAULT OFFLINE DATA ---
         const DAILY_STICKERS = ["🚀", "🦖", "🦄", "🦁", "🏆", "🌈", "⚽"];
         const JOKES = [
@@ -916,7 +915,9 @@ function playTap() {
             }
             const optsEl = document.getElementById('quiz-options');
             optsEl.innerHTML = '';
-            qObj.opts.forEach(opt => {
+            // Re-shuffle options on every render (covers replays and offline fallbacks)
+            const shuffledOpts = [...qObj.opts].sort(() => Math.random() - 0.5);
+            shuffledOpts.forEach(opt => {
                 const btn = document.createElement('button');
                 btn.innerText = opt;
                 btn.className = "py-4 px-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 font-semibold text-lg text-slate-700 transition";
@@ -1126,18 +1127,18 @@ function playTap() {
                 const res = await fetch(`./daily_questions.json?v=${getDailySeed()}`);
                 if (!res.ok) return;
                 const aiData = await res.json();
-                
-// Reset today's mission checkboxes if a brand-new set of questions was pulled from GitHub
-const contentKey = `${data.date}_${data.word_of_day?.word || ''}_${data.story?.title || ''}`;
-if (stats.lastContentKey && stats.lastContentKey !== contentKey) {
-    stats.completedToday = [];
-    stats.lastContentKey = contentKey;
-    saveStats();
-} else if (!stats.lastContentKey) {
-    stats.lastContentKey = contentKey;
-    saveStats();
-}
-if (typeof updateHomeUI === 'function') updateHomeUI();
+
+                // Reset today's mission checkboxes if a brand-new set of questions was pulled from GitHub
+                const contentKey = `${aiData.date}_${aiData.word_of_day?.word || ''}_${aiData.story?.title || ''}`;
+                if (stats.lastContentKey && stats.lastContentKey !== contentKey) {
+                    stats.completedTodayModules = [];
+                    stats.lastContentKey = contentKey;
+                    saveStats();
+                } else if (!stats.lastContentKey) {
+                    stats.lastContentKey = contentKey;
+                    saveStats();
+                }
+
                 ['english', 'science', 'geography', 'art', 'history'].forEach(k => {
                     if (aiData[k]) POOLS[k] = aiData[k];
                 });
@@ -1145,25 +1146,35 @@ if (typeof updateHomeUI === 'function') updateHomeUI();
                 if (aiData.flag_of_day && aiData.flag_of_day.code) activeFlag = aiData.flag_of_day;
                 loadDailyLearning();
 
-                if (aiData.joke && aiData.joke.q) { JOKES.unshift(aiData.joke); currentJokeIdx = 0; loadJoke(); }
-                if (data.riddle && data.riddle.q) {
-    const rq = document.getElementById('daily-riddle-q');
-    const ra = document.getElementById('daily-riddle-a');
-    const rb = document.getElementById('btn-reveal-riddle');
-    if (rq) rq.innerText = data.riddle.q;
-    if (ra) {
-        ra.innerText = data.riddle.a;
-        ra.classList.add('hidden');
-    }
-    if (rb) rb.classList.remove('hidden');
-}
-                if (aiData.story && aiData.story.title) { activeStory = aiData.story; loadDailyStory(); }
+                if (aiData.joke && aiData.joke.q) {
+                    JOKES.unshift(aiData.joke);
+                    currentJokeIdx = 0;
+                    loadJoke();
+                }
+                if (aiData.riddle && aiData.riddle.q) {
+                    const rq = document.getElementById('daily-riddle-q');
+                    const ra = document.getElementById('daily-riddle-a');
+                    const rb = document.getElementById('btn-reveal-riddle');
+                    if (rq) rq.innerText = aiData.riddle.q;
+                    if (ra) {
+                        ra.innerText = aiData.riddle.a;
+                        ra.classList.add('hidden');
+                    }
+                    if (rb) rb.classList.remove('hidden');
+                }
+                if (aiData.story && aiData.story.title) {
+                    activeStory = aiData.story;
+                    loadDailyStory();
+                }
                 if (aiData.weekly_focus) {
                     document.getElementById('pf-y1').innerText = aiData.weekly_focus.year1 || 'Default UK Year 1';
                     document.getElementById('pf-y2').innerText = aiData.weekly_focus.year2 || 'Default UK Year 2';
                     document.getElementById('pf-geo').innerText = aiData.weekly_focus.geography || 'World Flags & Capitals';
                 }
-            } catch (e) { console.log("Using built-in offline defaults today."); }
+                updateHomeUI();
+            } catch (e) {
+                console.log("Using built-in offline defaults today.", e);
+            }
         }
 
         // Init
