@@ -156,7 +156,21 @@
                     </button>
                 </div>
             </div>
-
+<!-- Riddle of the Day -->
+<div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
+    <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">🧩 Riddle of the Day</span>
+    </div>
+    <p id="daily-riddle-q" class="text-slate-800 font-semibold text-base leading-snug">
+        What has hands, but can't clap?
+    </p>
+    <p id="daily-riddle-a" class="text-amber-800 font-bold text-sm mt-3 hidden bg-white/80 rounded-xl px-3 py-2 border border-amber-200">
+        A clock! ⏰
+    </p>
+    <button id="btn-reveal-riddle" onclick="revealRiddle()" class="mt-3 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+        Show Answer
+    </button>
+</div>
             <!-- TODAY'S QUICK LEARNING (Before Quizzes) -->
             <div class="space-y-2.5">
                 <div class="flex items-center space-x-2 px-1">
@@ -513,6 +527,14 @@
         function speakDailyStory() {
             speak(`${activeStory.title}. ${activeStory.text} The moral of the story is: ${activeStory.moral}`);
         }
+
+    function revealRiddle() {
+    const ra = document.getElementById('daily-riddle-a');
+    const rb = document.getElementById('btn-reveal-riddle');
+    if (ra) ra.classList.remove('hidden');
+    if (rb) rb.classList.add('hidden');
+    if (typeof playTap === 'function') playTap();
+}
         
 // --- WEB AUDIO API GENTLE SOUND EFFECTS ---
 let audioCtx = null;
@@ -1111,6 +1133,17 @@ if (typeof updateHomeUI === 'function') updateHomeUI();
                 loadDailyLearning();
 
                 if (aiData.joke && aiData.joke.q) { JOKES.unshift(aiData.joke); currentJokeIdx = 0; loadJoke(); }
+                if (data.riddle && data.riddle.q) {
+    const rq = document.getElementById('daily-riddle-q');
+    const ra = document.getElementById('daily-riddle-a');
+    const rb = document.getElementById('btn-reveal-riddle');
+    if (rq) rq.innerText = data.riddle.q;
+    if (ra) {
+        ra.innerText = data.riddle.a;
+        ra.classList.add('hidden');
+    }
+    if (rb) rb.classList.remove('hidden');
+}
                 if (aiData.story && aiData.story.title) { activeStory = aiData.story; loadDailyStory(); }
                 if (aiData.weekly_focus) {
                     document.getElementById('pf-y1').innerText = aiData.weekly_focus.year1 || 'Default UK Year 1';
