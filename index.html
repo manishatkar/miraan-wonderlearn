@@ -160,6 +160,9 @@
 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
     <div class="flex items-center justify-between mb-2">
         <span class="text-xs font-bold uppercase tracking-wider text-amber-700">🧩 Riddle of the Day</span>
+        <button onclick="readRiddle()" class="text-amber-700 hover:bg-amber-100 p-1.5 rounded-lg transition text-sm" title="Read riddle aloud">
+            🔊
+        </button>
     </div>
     <p id="daily-riddle-q" class="text-slate-800 font-semibold text-base leading-snug">
         What has hands, but can't clap?
@@ -534,6 +537,16 @@
     if (ra) ra.classList.remove('hidden');
     if (rb) rb.classList.add('hidden');
     if (typeof playTap === 'function') playTap();
+}
+        function readRiddle() {
+    const q = document.getElementById('daily-riddle-q')?.innerText || '';
+    const aEl = document.getElementById('daily-riddle-a');
+    const text = (aEl && !aEl.classList.contains('hidden'))
+        ? `${q} ... The answer is: ${aEl.innerText}`
+        : q;
+    if (typeof speakText === 'function') {
+        speakText(text);
+    }
 }
         
 // --- WEB AUDIO API GENTLE SOUND EFFECTS ---
