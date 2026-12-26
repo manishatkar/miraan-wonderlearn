@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "weekly_focus": {
     "year1": "Number bonds to 20, phonics split digraphs (a_e, i_e), and UK seasons",
     "year2": "2x and 5x times tables, silent letters, and animal habitats",
@@ -7,198 +7,198 @@
   },
   "word_of_day": {
     "word": "Brave",
-    "meaning": "Showing courage when faced with something difficult or scary.",
-    "example": "Miraan felt brave when he tried a new giant slide at the park."
+    "meaning": "Showing courage when facing something tricky or new.",
+    "example": "Miraan was very brave when he tried reading a brand-new book all by himself!"
   },
   "flag_of_day": {
     "country": "France",
     "code": "fr",
     "capital": "Paris",
-    "fact": "The capital city of France has a giant tower made of iron called the Eiffel Tower!"
+    "fact": "The capital city Paris is home to a giant metal tower called the Eiffel Tower!"
   },
   "joke": {
-    "q": "Why do pencils always stay sharp?",
-    "a": "Because they have a lot of point!"
+    "q": "What do you call a bear with no teeth?",
+    "a": "A gummy bear!"
   },
   "riddle": {
     "q": "What has to be broken before you can use it?",
     "a": "An egg!"
   },
   "story": {
-    "title": "Miraan and the Magic Autumn Leaf",
-    "visual": "🍁 -> 🌬️ -> ✨ -> 🎒",
-    "text": "Miraan found a shimmering golden leaf in his school garden that lifted off the ground and fluttered gently into his backpack. As he walked home, the wind whispered secrets about the upcoming winter season, making every puddle look like a mirror. Miraan smiled proudly, knowing autumn is full of outdoor magic if you look closely enough.",
-    "moral": "Nature is full of wonderful surprises when you pay attention."
+    "title": "Miraan and the Magic Acorn",
+    "visual": "🌳 -> 🐿️ -> ✨ -> 🎒",
+    "text": "Miraan found a sparkly acorn beneath a tall oak tree in his school garden during autumn. When he touched it, a friendly squirrel hopped out and did a happy little dance! Miraan safely popped the magical acorn into his school bag to plant it later.",
+    "moral": "Every big tree starts with a tiny seed."
   },
   "english": {
     "1": [
       {
         "q": "Which word has the 'a_e' split digraph sound?",
         "opts": [
-          "cup",
           "cake",
+          "dog",
           "cat",
-          "dog"
+          "cup"
         ],
         "a": "cake"
       },
       {
-        "q": "What number needs to be added to 14 to make 20?",
+        "q": "Choose the word with the 'i_e' split digraph sound.",
         "opts": [
-          "5",
+          "sit",
+          "pot",
+          "pin",
+          "kite"
+        ],
+        "a": "kite"
+      },
+      {
+        "q": "If you have 12, how many more do you need to make 20?",
+        "opts": [
           "7",
           "8",
+          "9",
           "6"
         ],
-        "a": "6"
+        "a": "8"
       },
       {
-        "q": "Which of these is a UK season?",
+        "q": "Which of these is one of the four UK seasons?",
         "opts": [
-          "Summer",
-          "Snowtime",
+          "Coolish",
           "Funday",
-          "Sunmonth"
+          "Suntime",
+          "Winter"
         ],
-        "a": "Summer"
-      },
-      {
-        "q": "Choose the correct spelling of the 'i_e' word.",
-        "opts": [
-          "byke",
-          "bik",
-          "bike",
-          "bick"
-        ],
-        "a": "bike"
+        "a": "Winter"
       }
     ],
     "2": [
       {
+        "q": "Which word has a silent letter 'k' at the beginning?",
+        "opts": [
+          "knock",
+          "knee",
+          "knife",
+          "kite"
+        ],
+        "a": "knife"
+      },
+      {
         "q": "What is 5 multiplied by 4?",
         "opts": [
           "25",
-          "15",
+          "30",
           "20",
-          "30"
+          "15"
         ],
         "a": "20"
       },
       {
-        "q": "Which of these words has a silent letter at the beginning?",
-        "opts": [
-          "pig",
-          "knight",
-          "cat",
-          "dog"
-        ],
-        "a": "knight"
-      },
-      {
-        "q": "What is 2 multiplied by 7?",
+        "q": "What is 2 multiplied by 6?",
         "opts": [
           "14",
           "12",
-          "16",
-          "18"
+          "10",
+          "16"
         ],
-        "a": "14"
+        "a": "12"
       },
       {
-        "q": "Where would you most likely find a polar bear?",
+        "q": "Where does a polar bear naturally live?",
         "opts": [
-          "Desert",
           "Rainforest",
-          "Arctic habitat",
-          "Savannah"
+          "Desert",
+          "Savannah",
+          "Arctic"
         ],
-        "a": "Arctic habitat"
+        "a": "Arctic"
       }
     ]
   },
   "science": {
     "1": [
       {
-        "q": "Which season usually brings the coldest weather in the UK?",
+        "q": "Which season usually brings falling colourful leaves and cooler weather?",
         "opts": [
-          "Winter",
           "Summer",
           "Autumn",
-          "Spring"
+          "Spring",
+          "Midnight"
         ],
-        "a": "Winter"
+        "a": "Autumn"
       },
       {
-        "q": "What do plants need to grow big and strong?",
+        "q": "What number bond makes 20 if you start with 15?",
         "opts": [
-          "Toy blocks",
-          "Juice",
-          "Sunlight and water",
-          "Chocolate"
+          "6",
+          "4",
+          "3",
+          "5"
         ],
-        "a": "Sunlight and water"
+        "a": "5"
       },
       {
-        "q": "Which of these is a natural source of light?",
+        "q": "Which of these is a plant part that grows under the soil?",
         "opts": [
-          "The Sun",
-          "Lightbulb",
-          "Torch",
-          "Television"
+          "Flower",
+          "Leaf",
+          "Stem",
+          "Root"
         ],
-        "a": "The Sun"
+        "a": "Root"
       },
       {
-        "q": "What do we call animals with a backbone?",
+        "q": "What do humans use to hear sounds around them?",
         "opts": [
-          "Vertebrates",
-          "Worms",
-          "Insects",
-          "Jellyfish"
+          "Nose",
+          "Ears",
+          "Hands",
+          "Eyes"
         ],
-        "a": "Vertebrates"
+        "a": "Ears"
       }
     ],
     "2": [
       {
-        "q": "Where does a frog start its life cycle?",
+        "q": "What is the natural home of an animal called?",
         "opts": [
-          "In a tree",
-          "Under a rock",
-          "In a cave",
-          "In water as spawn"
+          "Kitchen",
+          "Habitat",
+          "Factory",
+          "Castle"
         ],
-        "a": "In water as spawn"
+        "a": "Habitat"
       },
       {
-        "q": "Which habitat is very hot and dry with lots of sand?",
+        "q": "Which animal lives in an ocean habitat?",
         "opts": [
-          "Ocean",
-          "Woodland",
-          "Arctic",
-          "Desert"
+          "Camel",
+          "Dolphin",
+          "Monkey",
+          "Badger"
         ],
-        "a": "Desert"
+        "a": "Dolphin"
       },
       {
-        "q": "What is the main purpose of an animal's camouflage?",
+        "q": "What do we call an animal that eats only plants?",
         "opts": [
-          "To look pretty",
-          "To stay warm only",
-          "To hide from predators",
-          "To fly faster"
+          "Herbivore",
+          "Omnivore",
+          "Carnivore",
+          "Statue"
         ],
-        "a": "To hide from predators"
+        "a": "Herbivore"
       },
       {
-        "q": "Which material is best for keeping dry in the rain?",
+        "q": "Which of these materials is waterproof and good for a rainy day coat?",
         "opts": [
-          "Waterproof plastic",
-          "Sponge",
+          "Wool jumper",
+          "Cotton sponge",
           "Paper",
-          "Cotton wool"
+          "Plastic"
         ],
-        "a": "Waterproof plastic"
+        "a": "Plastic"
       }
     ]
   },
@@ -207,10 +207,10 @@
       {
         "q": "What is the capital city of the United Kingdom?",
         "opts": [
+          "Paris",
           "Rome",
-          "London",
           "Madrid",
-          "Paris"
+          "London"
         ],
         "a": "London"
       },
@@ -218,76 +218,76 @@
         "visual": "<span class='text-7xl'>🇫🇷</span>",
         "q": "Which European country does this flag belong to?",
         "opts": [
-          "Germany",
-          "Spain",
           "France",
-          "Italy"
+          "Italy",
+          "Germany",
+          "Spain"
         ],
         "a": "France"
       },
       {
-        "q": "Which continent is the UK a part of?",
-        "opts": [
-          "Europe",
-          "Africa",
-          "Asia",
-          "Australia"
-        ],
-        "a": "Europe"
-      },
-      {
         "q": "What is the capital city of France?",
         "opts": [
-          "Dublin",
           "Oslo",
+          "Dublin",
           "Paris",
           "Berlin"
         ],
         "a": "Paris"
+      },
+      {
+        "q": "Which of these countries is part of the UK?",
+        "opts": [
+          "Australia",
+          "Brazil",
+          "Canada",
+          "Scotland"
+        ],
+        "a": "Scotland"
       }
     ],
     "2": [
       {
         "visual": "<span class='text-7xl'>🇮🇹</span>",
-        "q": "Which European country uses this flag (Green, White, Red)?",
+        "q": "Which European country has a flag of green, white, and red vertical stripes?",
         "opts": [
-          "Germany",
-          "Greece",
           "Italy",
-          "Sweden"
+          "Sweden",
+          "Greece",
+          "Poland"
         ],
         "a": "Italy"
       },
       {
         "q": "What is the capital city of Italy?",
         "opts": [
+          "Vienna",
           "Madrid",
-          "Rome",
           "Lisbon",
-          "Athens"
+          "Rome"
         ],
         "a": "Rome"
       },
       {
         "visual": "<span class='text-7xl'>🇪🇸</span>",
-        "q": "Which country is famous for this flag and capital city Madrid?",
+        "q": "Which sunny European country uses this flag?",
         "opts": [
           "Spain",
-          "Belgium",
-          "Austria",
-          "Poland"
+          "Norway",
+          "Finland",
+          "Denmark"
         ],
         "a": "Spain"
       },
       {
-        "q": "Which of these is an island nation in Europe?",
+        "q": "What is the capital city of Spain?",
         "opts": [
-          "Hungary",
-          "Austria",
-          "Switzerland",
-          "Iceland"
+          "Bern",
+          "Madrid",
+          "London",
+          "Paris"
         ],
-        "a": "Iceland"
+        "a": "Madrid"
       }
     ]
   },
@@ -295,93 +295,93 @@
     "1": [
       {
         "visual": "<span class='text-5xl'>🎨</span>",
-        "q": "Which two primary colours mix together to make green?",
+        "q": "If you mix blue and yellow paint together, what new colour do you get?",
         "opts": [
-          "Red and yellow",
-          "Blue and yellow",
-          "Red and blue",
-          "Black and white"
+          "Green",
+          "Pink",
+          "Purple",
+          "Orange"
         ],
-        "a": "Blue and yellow"
+        "a": "Green"
       },
       {
         "visual": "<span class='text-5xl'>🖌️</span>",
-        "q": "What do we call colours like red, yellow, and orange that feel warm?",
+        "q": "Which of these is a primary colour in art?",
         "opts": [
-          "Invisible colours",
-          "Warm colours",
-          "Dark colours",
-          "Cool colours"
+          "Pink",
+          "Gold",
+          "Red",
+          "Brown"
         ],
-        "a": "Warm colours"
+        "a": "Red"
       },
       {
         "visual": "<span class='text-5xl'>🖍️</span>",
-        "q": "Which texture would you expect from tree bark?",
+        "q": "What tool do we use to colour in pictures smoothly on paper?",
         "opts": [
-          "Smooth like glass",
-          "Soft like cotton",
-          "Rough and bumpy",
-          "Sticky like glue"
+          "Spoon",
+          "Hammer",
+          "Screwdriver",
+          "Crayon"
         ],
-        "a": "Rough and bumpy"
+        "a": "Crayon"
       },
       {
-        "visual": "<span class='text-5xl'>✂️</span>",
-        "q": "What art technique uses pieces of paper glued onto a surface?",
+        "visual": "<span class='text-5xl'>🖼️</span>",
+        "q": "What do we call a painting that a person makes of their own face?",
         "opts": [
-          "Sculpture",
-          "Sketching",
-          "Collage",
-          "Painting"
+          "Cartoon",
+          "Self-portrait",
+          "Landscape",
+          "Map"
         ],
-        "a": "Collage"
+        "a": "Self-portrait"
       }
     ],
     "2": [
       {
         "visual": "<span class='text-5xl'>🎨</span>",
-        "q": "What do you get when you mix black with white?",
+        "q": "Which colours are known as warm colours?",
         "opts": [
-          "Purple",
-          "Brown",
-          "Grey",
-          "Pink"
+          "Blue and green only",
+          "Red, orange, and yellow",
+          "Grey and silver",
+          "Black and white"
         ],
-        "a": "Grey"
+        "a": "Red, orange, and yellow"
       },
       {
-        "visual": "<span class='text-5xl'>🏛️</span>",
-        "q": "What is a 3D piece of art made by shaping clay or stone called?",
+        "visual": "<span class='text-5xl'>✂️</span>",
+        "q": "What art technique involves sticking different paper shapes onto a page?",
         "opts": [
-          "A painting",
-          "A sculpture",
-          "A photograph",
-          "A drawing"
+          "Sketching",
+          "Collage",
+          "Carving",
+          "Weaving"
         ],
-        "a": "A sculpture"
+        "a": "Collage"
       },
       {
-        "visual": "<span class='text-5xl'>🔵</span>",
-        "q": "Which of these is a cool colour?",
+        "visual": "<span class='text-5xl'>🖌️</span>",
+        "q": "What do we call a picture that shows fields, trees, and mountains outside?",
         "opts": [
-          "Yellow",
-          "Red",
-          "Orange",
-          "Blue"
-        ],
-        "a": "Blue"
-      },
-      {
-        "visual": "<span class='text-5xl'>🖼️</span>",
-        "q": "What is a painting of a person's face called?",
-        "opts": [
+          "Still life",
           "Portrait",
-          "Abstract",
           "Landscape",
-          "Still life"
+          "Blueprint"
         ],
-        "a": "Portrait"
+        "a": "Landscape"
+      },
+      {
+        "visual": "<span class='text-5xl'>🎭</span>",
+        "q": "Which of these can be sculpted to make 3D art models?",
+        "opts": [
+          "Water",
+          "Wind",
+          "Clay",
+          "Light"
+        ],
+        "a": "Clay"
       }
     ]
   },
@@ -389,67 +389,67 @@
     "1": [
       {
         "visual": "<span class='text-5xl'>🏰</span>",
-        "q": "Who used to live in big stone castles long ago?",
+        "q": "Who lived in grand castles long ago in British history?",
         "opts": [
-          "Kings and Queens",
-          "Dinosaurs",
+          "Lifeguards",
           "Astronauts",
+          "Kings and Queens",
           "Robots"
         ],
         "a": "Kings and Queens"
       },
       {
-        "visual": "<span class='text-5xl'>📜</span>",
-        "q": "How did people share important news before televisions and phones?",
+        "visual": "<span class='text-5xl'>👑</span>",
+        "q": "What special shiny hat does a monarch wear on their head?",
         "opts": [
-          "By text message",
-          "By video call",
-          "By writing letters or using heralds",
-          "By email"
+          "Helmet",
+          "Baseball cap",
+          "Crown",
+          "Sun hat"
         ],
-        "a": "By writing letters or using heralds"
+        "a": "Crown"
+      },
+      {
+        "visual": "<span class='text-5xl'>📜</span>",
+        "q": "How did people send written messages long ago before emails?",
+        "opts": [
+          "Paper letters",
+          "Video calls",
+          "Voice notes",
+          "Text messages"
+        ],
+        "a": "Paper letters"
       },
       {
         "visual": "<span class='text-5xl'>🚂</span>",
-        "q": "Which famous inventor helped create early steam trains?",
+        "q": "Which historical transport vehicle was powered by steam?",
         "opts": [
-          "Isaac Newton",
-          "Florence Nightingale",
-          "Neil Armstrong",
-          "George Stephenson"
+          "Electric scooter",
+          "Steam train",
+          "Space rocket",
+          "Racing car"
         ],
-        "a": "George Stephenson"
-      },
-      {
-        "visual": "<span class='text-5xl'>👑</span>",
-        "q": "What special metal hat do monarchs wear?",
-        "opts": [
-          "A woolly beanie",
-          "A crown",
-          "A hardhat",
-          "A baseball cap"
-        ],
-        "a": "A crown"
+        "a": "Steam train"
       }
     ],
     "2": [
       {
-        "visual": "<span class='text-5xl'>🏥</span>",
-        "q": "Who was the famous nurse who helped wounded soldiers in the Crimean War?",
+        "visual": "<span class='text-5xl'>📜</span>",
+        "q": "Who was the famous British nurse who helped wounded soldiers in the Crimean War?",
         "opts": [
-          "Florence Nightingale",
-          "Amelia Earhart",
           "Queen Victoria",
-          "Rosa Parks"
+          "Amelia Earhart",
+          "Cleopatra",
+          "Florence Nightingale"
         ],
         "a": "Florence Nightingale"
       },
       {
         "visual": "<span class='text-5xl'>🔥</span>",
-        "q": "In which year did the Great Fire of London start?",
+        "q": "In what year did the famous Great Fire of London start?",
         "opts": [
-          "1966",
           "1666",
+          "1900",
           "2020",
           "1066"
         ],
@@ -457,25 +457,25 @@
       },
       {
         "visual": "<span class='text-5xl'>✈️</span>",
-        "q": "Who were the brothers that invented the first successful aeroplane?",
+        "q": "Who were the famous brothers that invented and flew the first aeroplane?",
         "opts": [
+          "The Time brothers",
           "The Wright brothers",
-          "The Grimm brothers",
-          "The Mario brothers",
-          "The Smith brothers"
+          "The Space brothers",
+          "The Super brothers"
         ],
         "a": "The Wright brothers"
       },
       {
-        "visual": "<span class='text-5xl'>🦖</span>",
-        "q": "Which era happened millions of years before humans existed?",
+        "visual": "<span class='text-5xl'>🛡️</span>",
+        "q": "Which brave warriors in British history wore heavy metal armour and rode horses?",
         "opts": [
-          "The time of the dinosaurs",
-          "The Roman times",
-          "Victorian times",
-          "The Stone Age"
+          "Vikings",
+          "Pirates",
+          "Astronauts",
+          "Knights"
         ],
-        "a": "The time of the dinosaurs"
+        "a": "Knights"
       }
     ]
   }
