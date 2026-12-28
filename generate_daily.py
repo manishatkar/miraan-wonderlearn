@@ -24,6 +24,25 @@ if os.path.exists("weekly_focus.json"):
     with open("weekly_focus.json", "r", encoding="utf-8") as f:
         focus.update(json.load(f))
 
+# Load previous day's word and flag so Gemini avoids repeating them
+prev_word = None
+prev_country = None
+if os.path.exists("daily_questions.json"):
+    try:
+        with open("daily_questions.json", "r", encoding="utf-8") as f:
+            prev_data = json.load(f)
+        prev_word = prev_data.get("word_of_day", {}).get("word")
+        prev_country = prev_data.get("flag_of_day", {}).get("country")
+    except (json.JSONDecodeError, OSError):
+        pass
+
+avoid_lines = []
+if prev_word:
+    avoid_lines.append(f'- Do NOT reuse yesterday\'s word_of_day: "{prev_word}"')
+if prev_country:
+    avoid_lines.append(f'- Do NOT reuse yesterday\'s flag_of_day country: "{prev_country}"')
+avoid_block = ("\nAVOID REPEATING YESTERDAY:\n" + "\n".join(avoid_lines) + "\n") if avoid_lines else ""
+
 prompt = f"""
 You are a friendly UK Primary School teacher for Year 1 and Year 2 (Key Stage 1).
 Generate fresh, accurate, kid-friendly daily content aligned with the UK National Curriculum for a curious 6-year-old boy named Miraan.
@@ -32,7 +51,7 @@ THIS WEEK'S PRIORITY TOPICS:
 - Year 1 focus: {focus['year1_focus']}
 - Year 2 focus: {focus['year2_focus']}
 - Geography (Flags & Capitals) focus: {focus['geography_focus']}
-
+{avoid_block}
 Return ONLY valid JSON (no markdown fences, no extra text) using this exact structure:
 {{
   "date": "YYYY-MM-DD",
@@ -56,7 +75,7 @@ Return ONLY valid JSON (no markdown fences, no extra text) using this exact stru
     "q": "Clean, silly kid-friendly joke setup?",
     "a": "Funny punchline!"
   }},
-"riddle": {{
+  "riddle": {{
     "q": "Short, clever, kid-friendly riddle for a 6-year-old?",
     "a": "Simple, fun answer!"
   }},
