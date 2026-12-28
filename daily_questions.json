@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "weekly_focus": {
     "year1": "Number bonds to 20, phonics split digraphs (a_e, i_e), and UK seasons",
     "year2": "2x and 5x times tables, silent letters, and animal habitats",
@@ -7,456 +7,462 @@
   },
   "word_of_day": {
     "word": "Brave",
-    "meaning": "Showing courage when facing something scary or tricky.",
+    "meaning": "Showing courage when facing something tricky or new.",
     "example": "Miraan felt brave when he tried a brand new slide at the park."
   },
   "flag_of_day": {
     "country": "France",
     "code": "fr",
     "capital": "Paris",
-    "fact": "The capital city Paris has a giant metal tower called the Eiffel Tower that sparkles at night!"
+    "fact": "The capital city of France has a giant tower made of iron called the Eiffel Tower!"
   },
   "joke": {
-    "q": "Why do pencils always write in a straight line?",
-    "a": "Because they have a sharp point!"
+    "q": "What do you call a bear with no teeth?",
+    "a": "A gummy bear!"
   },
   "riddle": {
-    "q": "What has keys that open no locks, space but no room, and lets you enter?",
-    "a": "A computer keyboard!"
+    "q": "What has a head and a tail, but no body?",
+    "a": "A coin!"
   },
   "story": {
     "title": "Miraan and the Magic Autumn Leaf",
-    "visual": "🍁 -> 🌬️ -> ✨ -> 🎒",
-    "text": "Miraan picked up a crunchy golden leaf in the school playground, and suddenly a gentle gust of wind made it do a backflip! The leaf sparkled with magic dust and whispered that it was time to learn all about the colourful autumn season. Miraan carefully popped it into his school bag to show his teacher.",
-    "moral": "Every day is full of little wonders if you keep your eyes open."
+    "visual": "🍁 -> 🌬️ -> 🦊 -> ✨",
+    "text": "Miraan found a super sparkly red leaf blowing about in the school playground. As it landed in his hand, a friendly little red fox popped out from the bushes to say hello. Miraan smiled and popped the special leaf into his pocket to keep as a wonderful autumn treasure.",
+    "moral": "Nature is full of little magic moments if you look closely."
   },
   "english": {
     "1": [
       {
         "q": "Which word has the 'a_e' split digraph sound?",
         "opts": [
-          "cot",
           "cake",
-          "cup",
-          "cat"
+          "cat",
+          "cut",
+          "cot"
         ],
         "a": "cake"
       },
       {
-        "q": "What is 14 plus what number equals 20?",
+        "q": "Choose the correct spelling of the split digraph word:",
         "opts": [
-          "5",
-          "6",
-          "8",
-          "7"
-        ],
-        "a": "6"
-      },
-      {
-        "q": "Which word uses the 'i_e' sound?",
-        "opts": [
-          "pin",
-          "pan",
-          "pot",
-          "bike"
+          "byke",
+          "bike",
+          "beek",
+          "bik"
         ],
         "a": "bike"
       },
       {
+        "q": "What is the missing number bond to 20? 12 + ? = 20",
+        "opts": [
+          "8",
+          "9",
+          "7",
+          "6"
+        ],
+        "a": "8"
+      },
+      {
         "q": "Which of these is a UK season?",
         "opts": [
-          "Snowstorm",
-          "Summer",
-          "Mango",
+          "Autumn",
+          "Glacier",
+          "Monsoon",
           "Tornado"
         ],
-        "a": "Summer"
+        "a": "Autumn"
       }
     ],
     "2": [
+      {
+        "q": "Which word has a silent letter at the beginning?",
+        "opts": [
+          "dog",
+          "pig",
+          "cat",
+          "knee"
+        ],
+        "a": "knee"
+      },
       {
         "q": "What is 5 multiplied by 4?",
         "opts": [
           "25",
           "20",
           "15",
-          "10"
+          "30"
         ],
         "a": "20"
       },
       {
-        "q": "Which word has a silent letter 'k' at the beginning?",
+        "q": "Which animal lives in a polar habitat?",
         "opts": [
-          "kite",
-          "king",
-          "knife",
-          "kitten"
+          "Lion",
+          "Monkey",
+          "Penguin",
+          "Camel"
         ],
-        "a": "knife"
+        "a": "Penguin"
       },
       {
-        "q": "What is 2 multiplied by 7?",
+        "q": "What is 2 times 7?",
         "opts": [
+          "18",
           "12",
           "16",
-          "14",
-          "18"
+          "14"
         ],
         "a": "14"
-      },
-      {
-        "q": "Where would you naturally find a polar bear?",
-        "opts": [
-          "Desert",
-          "Savannah",
-          "Arctic habitat",
-          "Rainforest"
-        ],
-        "a": "Arctic habitat"
       }
     ]
   },
   "science": {
     "1": [
       {
-        "q": "Which season usually brings falling leaves and chilly winds in the UK?",
+        "q": "Which season usually brings falling leaves and cooler weather in the UK?",
         "opts": [
-          "Winter",
-          "Spring",
           "Autumn",
-          "Summer"
+          "Summer",
+          "Winter",
+          "Spring"
         ],
         "a": "Autumn"
       },
       {
-        "q": "What do plants need most from the sky to help them grow big and strong?",
+        "q": "What do plants need to grow big and strong?",
         "opts": [
           "Chocolate",
-          "Toy cars",
-          "Rain",
+          "Plastic",
+          "Sunlight and water",
           "Juice"
+        ],
+        "a": "Sunlight and water"
+      },
+      {
+        "q": "Which of these is a UK weather type?",
+        "opts": [
+          "Tsunami",
+          "Earthquake",
+          "Volcano",
+          "Rain"
         ],
         "a": "Rain"
       },
       {
-        "q": "Which of these animals has feathers?",
+        "q": "Which part of a plant is usually underground?",
         "opts": [
-          "Robin",
-          "Fish",
-          "Frog",
-          "Dog"
+          "Leaf",
+          "Flower",
+          "Root",
+          "Stem"
         ],
-        "a": "Robin"
-      },
-      {
-        "q": "What is the main source of light and warmth for our planet during the day?",
-        "opts": [
-          "A torch",
-          "The Moon",
-          "The Sun",
-          "A star"
-        ],
-        "a": "The Sun"
+        "a": "Root"
       }
     ],
     "2": [
       {
-        "q": "What do we call the natural home of an animal or plant?",
+        "q": "Where does a fish naturally live and breathe?",
         "opts": [
-          "Kitchen",
-          "Habitat",
-          "Castle",
-          "Factory"
+          "In a tree",
+          "In the sky",
+          "In water",
+          "Underground"
         ],
-        "a": "Habitat"
+        "a": "In water"
       },
       {
-        "q": "Which silent letter is found at the start of the word 'knight'?",
+        "q": "What is a baby frog called?",
         "opts": [
-          "g",
-          "t",
-          "k",
-          "n"
+          "Puppy",
+          "Tadpole",
+          "Kitten",
+          "Calf"
         ],
-        "a": "k"
+        "a": "Tadpole"
       },
       {
-        "q": "Which of these is a deciduous tree, meaning it loses its leaves?",
+        "q": "Which material is waterproof and good for a raincoat?",
         "opts": [
-          "Pine tree",
-          "Cactus",
-          "Plastic tree",
-          "Oak tree"
+          "Plastic",
+          "Paper",
+          "Cotton",
+          "Cardboard"
         ],
-        "a": "Oak tree"
+        "a": "Plastic"
       },
       {
-        "q": "What type of animal is a frog?",
+        "q": "What do living things need to survive?",
         "opts": [
-          "Mammal",
-          "Reptile",
-          "Bird",
-          "Amphibian"
+          "Water, food, and air",
+          "Screens",
+          "Toys and games",
+          "Money"
         ],
-        "a": "Amphibian"
+        "a": "Water, food, and air"
       }
     ]
   },
   "geography": {
     "1": [
       {
-        "q": "What is the capital city of the United Kingdom?",
-        "opts": [
-          "Madrid",
-          "London",
-          "Paris",
-          "Rome"
-        ],
-        "a": "London"
-      },
-      {
-        "q": "Which of these is a European country?",
-        "opts": [
-          "Australia",
-          "France",
-          "Brazil",
-          "Japan"
-        ],
-        "a": "France"
-      },
-      {
-        "q": "What colour is the middle stripe on the French flag?",
-        "opts": [
-          "Green",
-          "Yellow",
-          "Black",
-          "White"
-        ],
-        "a": "White"
-      },
-      {
-        "q": "Which city is the capital of Italy?",
-        "opts": [
-          "Rome",
-          "Dublin",
-          "London",
-          "Berlin"
-        ],
-        "a": "Rome"
-      }
-    ],
-    "2": [
-      {
         "q": "What is the capital city of France?",
         "opts": [
-          "Oslo",
-          "Madrid",
+          "London",
           "Paris",
-          "Lisbon"
+          "Rome",
+          "Madrid"
         ],
         "a": "Paris"
       },
       {
-        "q": "Which European country is famous for making pizza and pasta?",
+        "q": "Which country has a flag with a red circle on a white background?",
         "opts": [
-          "Sweden",
-          "Iceland",
           "Italy",
-          "Poland"
+          "Japan",
+          "France",
+          "Germany"
+        ],
+        "a": "Japan"
+      },
+      {
+        "visual": "<span class='text-7xl'>🇬🇧</span>",
+        "q": "Which European country is London the capital of?",
+        "opts": [
+          "United Kingdom",
+          "Norway",
+          "Spain",
+          "Greece"
+        ],
+        "a": "United Kingdom"
+      },
+      {
+        "q": "What do we call a big area of land with its own government and flag?",
+        "opts": [
+          "A school",
+          "A country",
+          "A park",
+          "A street"
+        ],
+        "a": "A country"
+      }
+    ],
+    "2": [
+      {
+        "q": "Rome is the capital city of which European country?",
+        "opts": [
+          "France",
+          "Sweden",
+          "Italy",
+          "Germany"
         ],
         "a": "Italy"
       },
       {
-        "q": "What colours make up the flag of Germany?",
+        "visual": "<span class='text-7xl'>🇯🇵</span>",
+        "q": "Which country's flag features a red dot symbolizing the sun?",
         "opts": [
-          "Green, white, and orange",
-          "Red and white",
-          "Blue, white, and red",
-          "Black, red, and gold"
+          "Japan",
+          "Australia",
+          "Canada",
+          "Brazil"
         ],
-        "a": "Black, red, and gold"
+        "a": "Japan"
       },
       {
-        "q": "Which famous river flows right through Paris?",
+        "q": "Which of these is an island nation in Europe?",
         "opts": [
-          "River Seine",
-          "River Thames",
-          "River Nile",
-          "Amazon River"
+          "Iceland",
+          "Austria",
+          "Switzerland",
+          "Hungary"
         ],
-        "a": "River Seine"
+        "a": "Iceland"
+      },
+      {
+        "q": "What is the capital city of Spain?",
+        "opts": [
+          "Dublin",
+          "Lisbon",
+          "Madrid",
+          "Berlin"
+        ],
+        "a": "Madrid"
       }
     ]
   },
   "art": {
     "1": [
       {
-        "q": "What colour do you get if you mix red and yellow paint together?",
+        "visual": "<span class='text-5xl'>🎨</span>",
+        "q": "Which two primary colours mix together to make green?",
         "opts": [
-          "Orange",
-          "Purple",
-          "Blue",
-          "Green"
+          "Red and blue",
+          "Blue and yellow",
+          "Black and white",
+          "Red and yellow"
         ],
-        "a": "Orange"
+        "a": "Blue and yellow"
       },
       {
-        "q": "What tool do you use to paint watercolours?",
+        "q": "What do you call a drawing of your own face?",
         "opts": [
-          "A spoon",
-          "A ruler",
-          "A paintbrush",
-          "A hammer"
-        ],
-        "a": "A paintbrush"
-      },
-      {
-        "q": "Which of these is a primary colour?",
-        "opts": [
-          "Purple",
-          "Green",
-          "Pink",
-          "Blue"
-        ],
-        "a": "Blue"
-      },
-      {
-        "q": "What is a picture that an artist draws of themselves called?",
-        "opts": [
-          "Cartoon",
-          "Map",
+          "Self-portrait",
           "Landscape",
-          "Self-portrait"
+          "Cartoon",
+          "Still life"
         ],
         "a": "Self-portrait"
+      },
+      {
+        "q": "Which of these is a warm colour?",
+        "opts": [
+          "Green",
+          "Red",
+          "Blue",
+          "Purple"
+        ],
+        "a": "Red"
+      },
+      {
+        "q": "What tool do painters use to apply paint to paper?",
+        "opts": [
+          "Eraser",
+          "Brush",
+          "Scissors",
+          "Ruler"
+        ],
+        "a": "Brush"
       }
     ],
     "2": [
       {
-        "q": "What are red, yellow, and blue known as in art?",
-        "opts": [
-          "Primary colours",
-          "Magic colours",
-          "Cold colours",
-          "Silent colours"
-        ],
-        "a": "Primary colours"
-      },
-      {
-        "q": "What kind of art uses pieces of coloured paper or fabric glued together?",
+        "visual": "<span class='text-5xl'>🖌️</span>",
+        "q": "What type of art uses small pieces of tile or paper glued together?",
         "opts": [
           "Sketch",
+          "Printmaking",
+          "Sculpture",
+          "Mosaic"
+        ],
+        "a": "Mosaic"
+      },
+      {
+        "q": "Which colour is made by mixing red and blue?",
+        "opts": [
+          "Green",
+          "Purple",
+          "Pink",
+          "Orange"
+        ],
+        "a": "Purple"
+      },
+      {
+        "q": "What kind of artwork shows objects like fruit or vases sitting on a table?",
+        "opts": [
+          "Landscape",
+          "Portrait",
+          "Still life",
+          "Seascape"
+        ],
+        "a": "Still life"
+      },
+      {
+        "q": "What is a 3D piece of art made by shaping clay or stone called?",
+        "opts": [
           "Painting",
           "Sculpture",
+          "Drawing",
           "Collage"
         ],
-        "a": "Collage"
-      },
-      {
-        "q": "Which secondary colour do blue and yellow make when mixed?",
-        "opts": [
-          "Pink",
-          "Orange",
-          "Green",
-          "Brown"
-        ],
-        "a": "Green"
-      },
-      {
-        "q": "What do artists use to mix their paints on before putting them on canvas?",
-        "opts": [
-          "Plate",
-          "Box",
-          "Palette",
-          "Cup"
-        ],
-        "a": "Palette"
+        "a": "Sculpture"
       }
     ]
   },
   "history": {
     "1": [
       {
-        "q": "Who was a famous British queen who reigned for over 63 years in the Victorian era?",
+        "visual": "<span class='text-5xl'>🏰</span>",
+        "q": "Who lived in a big medieval castle a long time ago?",
         "opts": [
+          "Robot makers",
+          "Kings and queens",
+          "Astronauts",
+          "Dinosaurs"
+        ],
+        "a": "Kings and queens"
+      },
+      {
+        "q": "What do we use to find out about things that happened long ago?",
+        "opts": [
+          "Tomorrow's newspaper",
+          "Video games",
+          "Magic spells",
+          "History clues and old objects"
+        ],
+        "a": "History clues and old objects"
+      },
+      {
+        "q": "Who was a very famous British queen who reigned for over 63 years in the 1800s?",
+        "opts": [
+          "Queen of Hearts",
           "Queen Victoria",
-          "Queen Anne",
-          "Queen Mary",
+          "Snow White",
           "Queen Elizabeth I"
         ],
         "a": "Queen Victoria"
       },
       {
-        "q": "What kind of transport did people mostly use to travel long distances 150 years ago?",
+        "q": "What kind of transport did people mostly use before cars were invented?",
         "opts": [
-          "Aeroplanes",
-          "Steam trains and horses",
-          "Rocket ships",
-          "Electric cars"
+          "Horse and cart",
+          "Spaceships",
+          "Jet skis",
+          "Electric scooters"
         ],
-        "a": "Steam trains and horses"
-      },
-      {
-        "q": "What historical items do museums use to show us what life was like long ago?",
-        "opts": [
-          "Cartoons",
-          "Magazines",
-          "Artefacts",
-          "Video games"
-        ],
-        "a": "Artefacts"
-      },
-      {
-        "q": "Who was the famous nurse known as 'The Lady with the Lamp'?",
-        "opts": [
-          "Amelia Earhart",
-          "Florence Nightingale",
-          "Mary Seacole",
-          "Rosa Parks"
-        ],
-        "a": "Florence Nightingale"
+        "a": "Horse and cart"
       }
     ],
     "2": [
       {
-        "q": "Which major event happened in London in the year 1666?",
+        "visual": "<span class='text-5xl'>📜</span>",
+        "q": "Who was the famous British nurse who helped wounded soldiers in the Crimean War?",
         "opts": [
+          "Rosa Parks",
+          "Florence Nightingale",
+          "Amelia Earhart",
+          "Mary Poppins"
+        ],
+        "a": "Florence Nightingale"
+      },
+      {
+        "q": "Which famous event happened in London in the year 1666?",
+        "opts": [
+          "The opening of the London Eye",
           "The Great Fire of London",
-          "The building of the Eiffel Tower",
-          "The invention of television",
-          "The first moon landing"
+          "The first moon landing",
+          "The invention of television"
         ],
         "a": "The Great Fire of London"
       },
       {
-        "q": "Where did the Great Fire of London famously start?",
+        "q": "What did castles have around them filled with water to keep enemies out?",
         "opts": [
-          "A ship in the harbour",
-          "A bakery on Pudding Lane",
-          "A castle",
-          "A royal palace"
+          "A fountain",
+          "A moat",
+          "A swimming pool",
+          "A slide"
         ],
-        "a": "A bakery on Pudding Lane"
+        "a": "A moat"
       },
       {
-        "q": "Who was the monarch of England during the Great Fire of London?",
+        "q": "Who was the brave pilot who became the first woman to fly solo across the Atlantic Ocean?",
         "opts": [
-          "King Charles II",
-          "King Henry VIII",
+          "Gracie Fields",
           "Queen Victoria",
-          "King Arthur"
+          "Amelia Earhart",
+          "Florence Nightingale"
         ],
-        "a": "King Charles II"
-      },
-      {
-        "q": "What was used to help put out fires in London in 1666 before modern fire engines?",
-        "opts": [
-          "Leather buckets of water",
-          "Garden hoses",
-          "Magic spells",
-          "Big fans"
-        ],
-        "a": "Leather buckets of water"
+        "a": "Amelia Earhart"
       }
     ]
   }
