@@ -1,462 +1,486 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "weekly_focus": {
     "year1": "Number bonds to 20, phonics split digraphs (a_e, i_e), and UK seasons",
     "year2": "2x and 5x times tables, silent letters, and animal habitats",
     "geography": "European flags and capital cities"
   },
   "word_of_day": {
-    "word": "Brilliant",
-    "meaning": "Very clever, shiny, or wonderful.",
-    "example": "Miraan had a brilliant idea to build a giant castle out of blocks!"
+    "word": "Splendid",
+    "meaning": "Magnificent, wonderful, or very good.",
+    "example": "Miraan built a splendid castle out of wooden blocks."
   },
   "flag_of_day": {
-    "country": "France",
-    "code": "fr",
-    "capital": "Paris",
-    "fact": "The flag of France has three vertical stripes: blue, white, and red!"
+    "country": "Italy",
+    "code": "it",
+    "capital": "Rome",
+    "fact": "Italy is shaped just like a giant boot kicking a ball!"
   },
   "joke": {
-    "q": "Why did the teacher wear sunglasses to school?",
-    "a": "Because her class was so bright!"
+    "q": "Why do bees have sticky hair?",
+    "a": "Because they use honeycombs!"
   },
   "riddle": {
-    "q": "What has keys, but no locks; space, but no room; and you can enter, but not go outside?",
-    "a": "A computer keyboard!"
+    "q": "I have hands and a face, but I cannot hold anything or smile. What am I?",
+    "a": "A clock!"
   },
   "story": {
-    "title": "Miraan and the Magic Autumn Leaf",
-    "visual": "🍁 -> 🌬️ -> 🦊 -> ✨",
-    "text": "Miraan found a shimmering golden leaf in the garden that whispered secrets about the wind. When a friendly red fox hopped by, Miraan shared his discovery and they danced beneath the falling autumn trees. It turned out to be a wonderfully magical afternoon of outdoor adventure!",
-    "moral": "Sharing makes every fun discovery even better."
+    "title": "Miraan and the Secret Garden Gate",
+    "visual": "🗝️ ➡️ 🚪 ➡️ 🌸 ➡️ 🦊",
+    "text": "Miraan found a tiny brass key half-hidden under crunchy autumn leaves in the park. He turned the key inside an old wooden door and stepped into a secret garden full of singing robins. A friendly orange fox waved its bushy tail and shared a basket of sweet red berries with him.",
+    "moral": "Curiosity and kindness can lead to wonderful new adventures."
   },
   "english": {
     "1": [
       {
-        "q": "Which word uses the split digraph 'a_e'?",
+        "q": "Which word has the 'a_e' split digraph sound, like in 'cake'?",
         "opts": [
+          "lake",
           "cat",
-          "sun",
-          "dog",
-          "cake"
+          "clap",
+          "car"
         ],
-        "a": "cake"
+        "a": "lake"
       },
       {
-        "q": "Which of these is a split digraph?",
+        "q": "Miraan wants to spot the 'i_e' split digraph. Which word has it?",
         "opts": [
-          "ch",
-          "sh",
-          "i_e",
-          "th"
+          "king",
+          "kitten",
+          "kite",
+          "kick"
         ],
-        "a": "i_e"
+        "a": "kite"
       },
       {
-        "q": "Choose the word with the 'i_e' sound:",
+        "q": "Which punctuation mark belongs at the end: 'Can Miraan see the stars'",
         "opts": [
-          "bike",
-          "pin",
-          "dog",
-          "sit"
+          "!",
+          ".",
+          "?",
+          ","
         ],
-        "a": "bike"
+        "a": "?"
       },
       {
-        "q": "What comes after Summer and Autumn in the UK seasons?",
+        "q": "Which rhyming word finishes the pair: 'time' and ______?",
         "opts": [
-          "Hot",
-          "Winter",
-          "Spring",
-          "Rainy"
+          "team",
+          "tame",
+          "lime",
+          "tin"
         ],
-        "a": "Winter"
+        "a": "lime"
       }
     ],
     "2": [
       {
-        "q": "Which word has a silent 'k' at the beginning?",
+        "q": "Which letter is silent in the word 'knee'?",
         "opts": [
-          "kite",
-          "knee",
-          "knight",
-          "knife"
+          "k",
+          "n",
+          "none",
+          "e"
         ],
-        "a": "knight"
+        "a": "k"
       },
       {
-        "q": "Which word contains a silent letter 'w'?",
+        "q": "Which letter is silent in the word 'write'?",
         "opts": [
-          "walk",
+          "i",
+          "t",
+          "w",
+          "r"
+        ],
+        "a": "w"
+      },
+      {
+        "q": "Choose the correct past tense: 'Yesterday, Miraan _____ a story.'",
+        "opts": [
           "write",
-          "wind",
-          "water"
+          "writed",
+          "wrote",
+          "writing"
         ],
-        "a": "write"
+        "a": "wrote"
       },
       {
-        "q": "Identify the silent letter in the word 'lamb'.",
+        "q": "Which word is an adjective (describing word) in: 'The brave knight smiled'?",
         "opts": [
-          "a",
-          "b",
-          "l",
-          "m"
+          "The",
+          "smiled",
+          "brave",
+          "knight"
         ],
-        "a": "b"
-      },
-      {
-        "q": "Which word has a silent 'gh'?",
-        "opts": [
-          "glad",
-          "green",
-          "go",
-          "ghost"
-        ],
-        "a": "ghost"
+        "a": "brave"
       }
     ]
   },
   "science": {
     "1": [
       {
-        "q": "What number needs to be added to 14 to make 20?",
+        "q": "In which UK season do leaves change colour and fall from deciduous trees?",
         "opts": [
-          "5",
-          "8",
-          "6",
-          "7"
-        ],
-        "a": "6"
-      },
-      {
-        "q": "What is the number bond for 12 to make 20?",
-        "opts": [
-          "10",
-          "7",
-          "8",
-          "9"
-        ],
-        "a": "8"
-      },
-      {
-        "q": "In which UK season do the trees usually lose their leaves?",
-        "opts": [
-          "Spring",
-          "Autumn",
           "Winter",
-          "Summer"
+          "Summer",
+          "Spring",
+          "Autumn"
         ],
         "a": "Autumn"
       },
       {
-        "q": "What season comes right after Winter?",
+        "q": "Which season is the coldest in the UK, often bringing frost and snow?",
         "opts": [
-          "Spring",
-          "Winter",
+          "Autumn",
           "Summer",
-          "Autumn"
+          "Spring",
+          "Winter"
+        ],
+        "a": "Winter"
+      },
+      {
+        "q": "Which of these plants keeps its green leaves all through the winter?",
+        "opts": [
+          "Dandelion",
+          "Oak tree",
+          "Sunflower",
+          "Holly tree"
+        ],
+        "a": "Holly tree"
+      },
+      {
+        "q": "In which season do baby animals get born and colourful flowers bloom?",
+        "opts": [
+          "Midnight",
+          "Autumn",
+          "Spring",
+          "Winter"
         ],
         "a": "Spring"
       }
     ],
     "2": [
       {
-        "q": "What is 5 multiplied by 4?",
+        "q": "Which habitat is hot, sandy, and gets very little rain?",
         "opts": [
-          "20",
-          "25",
-          "15",
-          "30"
-        ],
-        "a": "20"
-      },
-      {
-        "q": "What is 2 multiplied by 7?",
-        "opts": [
-          "14",
-          "12",
-          "18",
-          "16"
-        ],
-        "a": "14"
-      },
-      {
-        "q": "Where would you naturally find a polar bear's habitat?",
-        "opts": [
-          "Arctic",
-          "Savanna",
+          "Desert",
+          "Woodland",
           "Rainforest",
-          "Desert"
+          "Ocean"
         ],
-        "a": "Arctic"
+        "a": "Desert"
       },
       {
-        "q": "What do we call the natural home of an animal?",
+        "q": "How is a polar bear adapted to survive in its freezing Arctic habitat?",
         "opts": [
-          "School",
-          "Factory",
-          "Castle",
-          "Habitat"
+          "Thick fur and blubber",
+          "Gills to breathe water",
+          "Large leafy ears",
+          "Long feathers"
         ],
-        "a": "Habitat"
+        "a": "Thick fur and blubber"
+      },
+      {
+        "q": "Which creature would you most likely find living in a UK woodland habitat?",
+        "opts": [
+          "Dolphin",
+          "Penguin",
+          "Badger",
+          "Camel"
+        ],
+        "a": "Badger"
+      },
+      {
+        "q": "Why do ducks have webbed feet in their pond habitat?",
+        "opts": [
+          "To climb tall trees",
+          "To paddle easily through water",
+          "To fly faster",
+          "To dig deep underground"
+        ],
+        "a": "To paddle easily through water"
       }
     ]
   },
   "geography": {
     "1": [
       {
-        "q": "What is the capital city of France?",
+        "q": "Which European country has this red and yellow flag?",
+        "visual": "<span class='text-7xl'>🇪🇸</span>",
         "opts": [
-          "Paris",
-          "Madrid",
-          "London",
-          "Berlin"
-        ],
-        "a": "Paris"
-      },
-      {
-        "q": "Which European country has a flag of blue, white, and red vertical stripes?",
-        "opts": [
+          "Greece",
           "Italy",
-          "France",
           "Germany",
           "Spain"
-        ],
-        "a": "France"
-      },
-      {
-        "q": "What is the capital city of the United Kingdom?",
-        "opts": [
-          "London",
-          "Rome",
-          "Dublin",
-          "Paris"
-        ],
-        "a": "London"
-      },
-      {
-        "q": "Which country is famous for the Eiffel Tower?",
-        "opts": [
-          "Brazil",
-          "France",
-          "Australia",
-          "Japan"
-        ],
-        "a": "France"
-      }
-    ],
-    "2": [
-      {
-        "q": "What is the capital city of Germany?",
-        "opts": [
-          "Vienna",
-          "Bern",
-          "Berlin",
-          "Oslo"
-        ],
-        "a": "Berlin"
-      },
-      {
-        "q": "Which European country's flag is red and yellow with a coat of arms?",
-        "opts": [
-          "Spain",
-          "Greece",
-          "France",
-          "Sweden"
         ],
         "a": "Spain"
       },
       {
         "q": "What is the capital city of Italy?",
+        "visual": "<span class='text-7xl'>🇮🇹</span>",
         "opts": [
           "Paris",
+          "Rome",
           "Madrid",
-          "Lisbon",
-          "Rome"
+          "Berlin"
         ],
         "a": "Rome"
       },
       {
-        "q": "Which country has a flag with a white cross on a red background?",
+        "q": "What is the capital city of the United Kingdom?",
+        "visual": "<span class='text-7xl'>🇬🇧</span>",
         "opts": [
-          "Poland",
-          "France",
-          "Ukraine",
-          "Switzerland"
+          "Edinburgh",
+          "Belfast",
+          "Cardiff",
+          "London"
         ],
-        "a": "Switzerland"
+        "a": "London"
+      },
+      {
+        "q": "Which European country has this black, red, and gold flag?",
+        "visual": "<span class='text-7xl'>🇩🇪</span>",
+        "opts": [
+          "Austria",
+          "Germany",
+          "Belgium",
+          "Poland"
+        ],
+        "a": "Germany"
+      }
+    ],
+    "2": [
+      {
+        "q": "What is the capital city of Germany?",
+        "visual": "<span class='text-7xl'>🇩🇪</span>",
+        "opts": [
+          "Vienna",
+          "Munich",
+          "Berlin",
+          "Amsterdam"
+        ],
+        "a": "Berlin"
+      },
+      {
+        "q": "What is the capital city of Spain?",
+        "visual": "<span class='text-7xl'>🇪🇸</span>",
+        "opts": [
+          "Lisbon",
+          "Madrid",
+          "Barcelona",
+          "Seville"
+        ],
+        "a": "Madrid"
+      },
+      {
+        "q": "Which European country has this blue and white cross-and-stripes flag?",
+        "visual": "<span class='text-7xl'>🇬🇷</span>",
+        "opts": [
+          "Greece",
+          "Sweden",
+          "Finland",
+          "Cyprus"
+        ],
+        "a": "Greece"
+      },
+      {
+        "q": "What is the capital city of the Netherlands?",
+        "visual": "<span class='text-7xl'>🇳🇱</span>",
+        "opts": [
+          "Brussels",
+          "Amsterdam",
+          "Dublin",
+          "Rotterdam"
+        ],
+        "a": "Amsterdam"
       }
     ]
   },
   "art": {
     "1": [
       {
-        "q": "What do you get if you mix red and yellow paint?",
+        "q": "What secondary colour do you get when you mix red and yellow paint?",
+        "visual": "<span class='text-5xl'>🎨</span>",
         "opts": [
+          "Purple",
           "Green",
           "Orange",
-          "Pink",
-          "Purple"
+          "Brown"
         ],
         "a": "Orange"
       },
       {
-        "q": "Which of these are primary colours?",
+        "q": "Which of these is a cool colour that reminds us of water and ice?",
+        "visual": "<span class='text-5xl'>❄️</span>",
         "opts": [
-          "Black, white, gold",
-          "Purple, orange, green",
-          "Red, yellow, blue",
-          "Pink, brown, grey"
+          "Orange",
+          "Red",
+          "Blue",
+          "Yellow"
         ],
-        "a": "Red, yellow, blue"
+        "a": "Blue"
       },
       {
-        "q": "What tool do you use to paint with watercolours?",
+        "q": "What tool do artists hold to paint on paper or canvas?",
+        "visual": "<span class='text-5xl'>🖌️</span>",
         "opts": [
-          "A paintbrush",
-          "A hammer",
+          "Stapler",
+          "Ruler",
           "Scissors",
-          "A ruler"
+          "Paintbrush"
         ],
-        "a": "A paintbrush"
+        "a": "Paintbrush"
       },
       {
-        "q": "Which colour do you get when you mix blue and yellow?",
+        "q": "Which shape has three straight sides and three pointed corners?",
+        "visual": "<span class='text-5xl'>📐</span>",
         "opts": [
-          "Green",
-          "Brown",
-          "Purple",
-          "Orange"
+          "Square",
+          "Circle",
+          "Rectangle",
+          "Triangle"
         ],
-        "a": "Green"
+        "a": "Triangle"
       }
     ],
     "2": [
       {
-        "q": "What is a self-portrait?",
+        "q": "What do artists call a picture or painting of a person's face?",
+        "visual": "<span class='text-5xl'>🖼️</span>",
         "opts": [
-          "A drawing of a landscape",
-          "A drawing of a building",
-          "A drawing of an animal",
-          "A drawing of yourself"
+          "Still life",
+          "Landscape",
+          "Portrait",
+          "Pattern"
         ],
-        "a": "A drawing of yourself"
+        "a": "Portrait"
       },
       {
-        "q": "Which material is soft, mouldable, and great for 3D art?",
+        "q": "What colour do you mix with a colour to make a lighter tint?",
+        "visual": "<span class='text-5xl'>🎨</span>",
         "opts": [
-          "Wood",
+          "Grey",
+          "Brown",
+          "Black",
+          "White"
+        ],
+        "a": "White"
+      },
+      {
+        "q": "Which 3D material can Miraan squash, roll, and mould into shapes?",
+        "visual": "<span class='text-5xl'>🏺</span>",
+        "opts": [
+          "Cardboard",
           "Paper",
-          "Clay",
-          "Glass"
+          "Glass",
+          "Clay"
         ],
         "a": "Clay"
       },
       {
-        "q": "What are colours like red, orange, and yellow called?",
+        "q": "Pressing a textured object dipped in paint onto paper is called...",
+        "visual": "<span class='text-5xl'>🍁</span>",
         "opts": [
-          "Cool colours",
-          "Neutral colours",
-          "Dark colours",
-          "Warm colours"
+          "Printing",
+          "Carving",
+          "Weaving",
+          "Sketching"
         ],
-        "a": "Warm colours"
-      },
-      {
-        "q": "What texture does sandpaper have?",
-        "opts": [
-          "Slimey",
-          "Fluffy",
-          "Rough",
-          "Smooth"
-        ],
-        "a": "Rough"
+        "a": "Printing"
       }
     ]
   },
   "history": {
     "1": [
       {
-        "q": "Who was a famous British queen who reigned for over 63 years in the 19th century?",
+        "q": "What deep water ditch was built around old castles to keep invaders out?",
+        "visual": "<span class='text-5xl'>🏰</span>",
         "opts": [
-          "Queen Anne",
-          "Queen Mary",
-          "Queen Elizabeth I",
-          "Queen Victoria"
+          "A moat",
+          "A fountain",
+          "A river",
+          "A swimming pool"
         ],
-        "a": "Queen Victoria"
+        "a": "A moat"
       },
       {
-        "q": "What kind of historic building did knights and royalty live in?",
+        "q": "Who used to live inside grand stone castles long ago?",
+        "visual": "<span class='text-5xl'>👑</span>",
         "opts": [
-          "An igloo",
-          "A castle",
-          "A tent",
-          "A skyscraper"
+          "Train drivers",
+          "Superheroes",
+          "Astronauts",
+          "Kings and Queens"
         ],
-        "a": "A castle"
+        "a": "Kings and Queens"
       },
       {
-        "q": "What do we use to measure time passing in days, weeks, and months?",
+        "q": "What metal suit did knights wear to protect themselves?",
+        "visual": "<span class='text-5xl'>🛡️</span>",
         "opts": [
-          "A calendar",
-          "A compass",
-          "A ruler",
-          "A thermometer"
+          "Pyjamas",
+          "Spacesuit",
+          "Raincoat",
+          "Suit of armour"
         ],
-        "a": "A calendar"
+        "a": "Suit of armour"
       },
       {
-        "q": "Who was a famous nurse known as 'The Lady with the Lamp'?",
+        "q": "Before electricity was invented, what did people light to see at night?",
+        "visual": "<span class='text-5xl'>🕯️</span>",
         "opts": [
-          "Florence Nightingale",
-          "Amelia Earhart",
-          "Mary Seacole",
-          "Rosa Parks"
+          "Candles",
+          "Torch apps",
+          "Lightbulbs",
+          "Laptops"
         ],
-        "a": "Florence Nightingale"
+        "a": "Candles"
       }
     ],
     "2": [
       {
-        "q": "Which famous event happened in London in the year 1666?",
+        "q": "In 1666, in which city did a famous fire break out in a bakery on Pudding Lane?",
+        "visual": "<span class='text-5xl'>🔥</span>",
         "opts": [
-          "The building of Big Ben",
-          "The Great Fire of London",
-          "The invention of the car",
-          "The Moon Landing"
+          "York",
+          "Edinburgh",
+          "Paris",
+          "London"
         ],
-        "a": "The Great Fire of London"
+        "a": "London"
       },
       {
-        "q": "Who was the Prime Minister of the UK during World War II?",
+        "q": "Why did houses burn so quickly during the Great Fire of London?",
+        "visual": "<span class='text-5xl'>🪵</span>",
         "opts": [
-          "Winston Churchill",
+          "They were made of wood",
+          "They were made of stone",
+          "They were made of brick",
+          "They were built underwater"
+        ],
+        "a": "They were made of wood"
+      },
+      {
+        "q": "Who wrote a famous diary describing the Great Fire of London?",
+        "visual": "<span class='text-5xl'>📜</span>",
+        "opts": [
+          "Guy Fawkes",
+          "Robin Hood",
           "William Shakespeare",
-          "Isaac Newton",
-          "King Henry VIII"
+          "Samuel Pepys"
         ],
-        "a": "Winston Churchill"
+        "a": "Samuel Pepys"
       },
       {
-        "q": "What did archaeologists find buried in ancient Egyptian pyramids?",
+        "q": "How did people travel across oceans hundreds of years ago?",
+        "visual": "<span class='text-5xl'>⛵</span>",
         "opts": [
-          "Mummies and treasure",
-          "Computers",
-          "Spaceships",
-          "Dinosaurs"
+          "Aeroplanes",
+          "Steam trains",
+          "Cars",
+          "Wooden sailing ships"
         ],
-        "a": "Mummies and treasure"
-      },
-      {
-        "q": "Which famous explorer sailed across the ocean in 1492?",
-        "opts": [
-          "Christopher Columbus",
-          "Marco Polo",
-          "Neil Armstrong",
-          "Captain Cook"
-        ],
-        "a": "Christopher Columbus"
+        "a": "Wooden sailing ships"
       }
     ]
   }
